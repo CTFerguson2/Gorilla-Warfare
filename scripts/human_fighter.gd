@@ -12,6 +12,7 @@ func _ready() -> void:
 	stick_buffer.resize(STICK_BUFFER_LENGTH)
 	stick_buffer.fill(Vector2.ZERO)
 	input_buffer.resize(INPUT_BUFFER_LENGTH)
+	
 	input_buffer.fill("")
 
 func _physics_process(delta: float) -> void:
@@ -71,12 +72,14 @@ func _physics_process(delta: float) -> void:
 			initiate_action(i)
 			return
 	var forward: Vector2 = facing_wrt_camera()
-	if direction == Vector2.ZERO:
-		return
 	if direction.dot(forward) > 0.5:
+		play_cancellable_animation("WALK_FORWARD")
 		position += Vector3(forward.x, 0, forward.y) * WALK_SPEED * delta
 	elif direction.dot(forward) < -0.5:
+		play_cancellable_animation("WALK_BACKWARD")
 		position += Vector3(-forward.x, 0, -forward.y) * WALK_SPEED * delta
+	else:
+		play_cancellable_animation("IDLE")
 
 func is_action_pressed(action: String) -> bool:
 	for event in InputMap.action_get_events(action):

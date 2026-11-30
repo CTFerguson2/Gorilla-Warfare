@@ -19,7 +19,7 @@ const DASH_SPEED: int = 12
 var fighter_number: int = 0
 var life: int = 3
 var actionable: bool = true
-var current_action: String = ""
+var current_action: String = "IDLE"
 
 var active_hitboxes: bool = false
 var active_animation: bool = false
@@ -33,7 +33,11 @@ func _process(delta: float) -> void:
 	actionable = (not active_hitboxes) and (not active_animation)
 	if not actionable:
 		return
-	current_action = ""
+	current_action = "IDLE"
+
+func play_cancellable_animation(animation: String):
+	if actionable:
+		$gorilla/AnimationPlayer.play(animation)
 
 func initiate_action(action_type: String):
 	current_action = action_type
