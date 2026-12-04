@@ -42,10 +42,7 @@ func _process(delta: float) -> void:
 #	var target = center + (normal * f1_to_f2.length() * 0.1)
 #	$Pivot/Camera3D.position += target - $Pivot/Camera3D.position * 0.1
 #	$Pivot/Camera3D.look_at(center, Vector3(0,1,0))
-<<<<<<< HEAD
-	$Pivot.position = center
-	$Pivot/Camera3D.position.z = f1_to_f2.length() * 0.75 if f1_to_f2.length() * 0.75 > 7 else 7
-=======
+
 	var weight = 1.0 - exp(-6.0 * delta)
 
 	$Pivot.position = $Pivot.position.lerp(center, weight)
@@ -56,7 +53,7 @@ func _process(delta: float) -> void:
 		target_distance,
 		weight
 	)
->>>>>>> 4b3f4236ce1ac8824aec233df5b97eb209f58872
+
 
 
 func get_opponent_position(player: int) -> Vector3:
