@@ -28,10 +28,15 @@ func _init(f1_human: bool = true, f2_human: bool = true) -> void:
 	self.add_child(f2)
 
 func _ready() -> void:
+	reset()
+
+func reset() -> void:
 	f1.position = Vector3(-5,0,-10)
 	f1.rotation = Vector3(0,PI/2,0)
 	f2.position = Vector3(5,0,-10)
 	f2.rotation = Vector3(0,-PI/2,0)
+	f1.life = 3
+	f2.life = 3
 
 func _process(delta: float) -> void:
 	update_throw()
@@ -60,9 +65,11 @@ func get_opponent_position(player: int) -> Vector3:
 	return f1.position if player == 1 else f2.position
 
 func f1_dead() -> void:
+	print("fighter 1 dead")
 	end.emit(0)
 
 func f2_dead() -> void:
+	print("fighter 2 dead")
 	end.emit(1)
 	
 func start_throw(attacker: Fighter, victim: Fighter):

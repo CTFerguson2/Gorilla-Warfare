@@ -23,13 +23,14 @@ var current_action: String = "IDLE"
 
 var active_hitboxes: bool = false
 var active_animation: bool = false
-var throw_locked: bool = false	
+var throw_locked: bool = false
 
 func _ready() -> void:
 	for hb: Area3D in get_tree().get_nodes_in_group("hurtboxes"):
-		hb.body_entered.connect(_on_hit)
-		hb.collision_layer = 0  # hurtboxes are not detected by anything
-		hb.set_collision_mask(2 if fighter_number == 0 else 1)  # player 1's hurtboxes scan layer 2, player 2's scan layer 1
+		if $gorilla.is_ancestor_of(hb):
+			hb.area_entered.connect(_on_hit)
+			hb.collision_layer = 0  # hurtboxes are not detected by anything
+			hb.set_collision_mask(2 if fighter_number == 0 else 1)  # player 1's hurtboxes scan layer 2, player 2's scan layer 1
 
 func _process(delta: float) -> void:
 	if life <= 0:
@@ -69,19 +70,20 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 		return
 	active_animation = false
 	if anim_name == "HITSTUN":
+		life -= 1
 		for hb: Area3D in get_tree().get_nodes_in_group("hurtboxes"):
 			hb.monitoring = true
 
 func _on_hit(other: Area3D) -> void:
+	#print(life)
 	if other.get_meta("attack_type") == "grab":
 		life = 0
 		#TODO add grab handling
 	else:
-		life-=1
 		initiate_action("HITSTUN")
 	
 	for hb: Area3D in get_tree().get_nodes_in_group("hurtboxes"):
-		hb.monitoring = false
+		hb.set_deferred("monitoring", false)
 	
 const GRAB_RANGE: float = 2.5
 const GRAB_FORWARD_DOT: float = 0.7

@@ -9,6 +9,7 @@ var forward_vector_at_action_start = Vector3.ZERO
 var left_vector_at_action_start = Vector3.ZERO
 
 func _ready() -> void:
+	super._ready()
 	stick_buffer.resize(STICK_BUFFER_LENGTH)
 	stick_buffer.fill(Vector2.ZERO)
 	input_buffer.resize(INPUT_BUFFER_LENGTH)
@@ -60,6 +61,8 @@ func _physics_process(delta: float) -> void:
 			"SIDESTEP_RIGHT":
 				position -= left_vector_at_action_start * DASH_SPEED * delta
 				face_opponent()
+			"HITSTUN":
+				position -= forward_vector_at_action_start * 6 * delta
 		return
 	forward_vector_at_action_start = Vector3.ZERO
 	left_vector_at_action_start = Vector3.ZERO
@@ -122,11 +125,8 @@ func initiate_movement_action(stick_direction: Vector2) -> void:
 	var dot_product = stick_direction.dot(forward_v2)
 	if dot_product > 0.5:
 		initiate_action("DASH_FORWARD")
-		print("dash forward")
 	elif dot_product < -0.5:
 		initiate_action("DASH_BACKWARD")
-		print("dash backward")
 	else:
 		var cross_product_mag = (forward_v2.x * stick_direction.y) - (forward_v2.y * stick_direction.x)
 		initiate_action("SIDESTEP_LEFT" if cross_product_mag < 0 else "SIDESTEP_RIGHT")  # TODO check that the directions are correct
-		print("sidestep")

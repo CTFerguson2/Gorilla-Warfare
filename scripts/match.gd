@@ -17,18 +17,21 @@ func _ready() -> void:
 	start_round(1)
 
 func start_round(number: int) -> void:
-	# round.number = number
-	# add_child(round)
-	add_child(round_scene.instantiate())
-	$Round.end.connect(on_round_end)
+	if number == 1:
+		add_child(round_scene.instantiate())
+		$Round.end.connect(_on_round_end)
+	else:
+		$Round.reset()
+	print("Round ", round_number, " START!")
 
-func on_round_end(winner: bool) -> void:
-	$round.queue_free()
+func _on_round_end(winner: bool) -> void:
 	score[int(winner)]+=1
 	if score.x >= 3 or score.y >= 3:
 		victory(winner)
+		$Round.queue_free()
 	else:
-		start_round(++round_number)
+		round_number+=1
+		start_round(round_number)
 
 func victory(winner: bool) -> void:
-	print("player " + ("2" if winner else "1") + " wins!")
+	print("player " + ("1" if winner else "2") + " wins!")
