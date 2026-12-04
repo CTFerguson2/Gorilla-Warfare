@@ -7,6 +7,10 @@ const human_scene = preload("res://scenes/human_fighter.tscn")
 var f1: Fighter
 var f2: Fighter
 var number: int
+var throw_attacker: Fighter = null
+var throw_victim: Fighter = null
+var throw_in_progress: bool = false
+var throw_impact_done: bool = false
 
 func _init(f1_human: bool = true, f2_human: bool = true) -> void:
 	f1 = human_scene.instantiate()
@@ -30,6 +34,7 @@ func _ready() -> void:
 	f2.rotation = Vector3(0,-PI/2,0)
 
 func _process(delta: float) -> void:
+	update_throw()
 	var center = (f1.position + f2.position) * 0.5
 	center.y = 2
 	var f1_to_f2 = f2.position - f1.position
@@ -37,8 +42,21 @@ func _process(delta: float) -> void:
 #	var target = center + (normal * f1_to_f2.length() * 0.1)
 #	$Pivot/Camera3D.position += target - $Pivot/Camera3D.position * 0.1
 #	$Pivot/Camera3D.look_at(center, Vector3(0,1,0))
+<<<<<<< HEAD
 	$Pivot.position = center
 	$Pivot/Camera3D.position.z = f1_to_f2.length() * 0.75 if f1_to_f2.length() * 0.75 > 7 else 7
+=======
+	var weight = 1.0 - exp(-6.0 * delta)
+
+	$Pivot.position = $Pivot.position.lerp(center, weight)
+
+	var target_distance = maxf(f1_to_f2.length(), 8.0)
+	$Pivot/Camera3D.position.z = lerpf(
+		$Pivot/Camera3D.position.z,
+		target_distance,
+		weight
+	)
+>>>>>>> 4b3f4236ce1ac8824aec233df5b97eb209f58872
 
 
 func get_opponent_position(player: int) -> Vector3:
@@ -49,3 +67,83 @@ func f1_dead() -> void:
 
 func f2_dead() -> void:
 	end.emit(1)
+	
+func start_throw(attacker: Fighter, victim: Fighter):
+	if throw_in_progress:
+		return
+	if attacker == victim:
+		return
+	if attacker.life <= 0 or victim.life <= 0:
+		return
+
+	throw_in_progress = true
+	throw_impact_done = false
+	throw_attacker = attacker
+	throw_victim = victim
+
+	for fighter in [attacker, victim]:
+		fighter.throw_locked = true
+		fighter.actionable = false
+
+		fighter.get_node("HitboxSpawner").reset()
+		fighter.active_hitboxes = false
+		fighter.active_animation = true
+
+	attacker.current_action = "THROW"
+	victim.current_action = "THROWN"
+
+	var victim_start: Marker3D = attacker.get_node("ThrowVictimStart")
+	victim.global_transform = victim_start.global_transform
+
+	var attacker_animation: AnimationPlayer = attacker.get_node(
+		"gorilla/AnimationPlayer"
+	)
+	var victim_animation: AnimationPlayer = victim.get_node(
+		"gorilla/AnimationPlayer"
+	)
+	attacker_animation.play("THROW")
+	victim_animation.clear_queue()
+	victim_animation.play("THROWN")
+	victim_animation.queue("THROWN_RECOVER")
+
+func update_throw() -> void:
+	if not throw_in_progress:
+		return
+
+	if throw_attacker.active_animation:
+		return
+	if throw_victim.active_animation:
+		return
+
+	finish_throw()
+	
+func finish_throw() -> void:
+	var landing: Marker3D = throw_attacker.get_node("ThrowVictimEnd")
+	throw_victim.global_transform = landing.global_transform
+	for fighter in [throw_attacker, throw_victim]:
+		var animation: AnimationPlayer = fighter.get_node(
+			"gorilla/AnimationPlayer"
+		)
+
+		animation.play("IDLE")
+		animation.advance(0.0)
+
+		fighter.current_action = "IDLE"
+		fighter.active_hitboxes = false
+		fighter.active_animation = false
+
+		if fighter is HumanFighter:
+			fighter.stick_buffer.fill(Vector2.ZERO)
+			fighter.input_buffer.fill("")
+			fighter.forward_vector_at_action_start = Vector3.ZERO
+			fighter.left_vector_at_action_start = Vector3.ZERO
+
+		fighter.throw_locked = false
+		fighter.actionable = true
+
+	throw_in_progress = false
+	throw_attacker = null
+	throw_victim = null
+	
+func get_opponent(fighter: Fighter) -> Fighter:
+	return f2 if fighter == f1 else f1

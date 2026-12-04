@@ -17,6 +17,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 # Input is still placed in the buffer regardless of whether you're actionable or not
+	if throw_locked:
+		return
 	# prefix for individual player actions (for individual button assignments)
 	var input_prefix := "p1_" if fighter_number == 0 else "p2_"
 	var direction = Vector2.ZERO
