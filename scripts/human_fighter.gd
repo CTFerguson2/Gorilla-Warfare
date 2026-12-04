@@ -17,6 +17,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 # Input is still placed in the buffer regardless of whether you're actionable or not
+	if throw_locked:
+		return
 	var direction = Vector2.ZERO
 	if is_action_pressed("stick_down"):
 		direction += Vector2.DOWN
