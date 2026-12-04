@@ -73,13 +73,13 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 			hb.monitoring = true
 
 func _on_hit(other: Area3D) -> void:
-	match(other.get_meta("type")):
-		"grab":
-			life = 0
-			#TODO add grab handling
-		"attack":
-			life-=1
-			initiate_action("HITSTUN")
+	if other.get_meta("attack_type") == "grab":
+		life = 0
+		#TODO add grab handling
+	else:
+		life-=1
+		initiate_action("HITSTUN")
+	
 	for hb: Area3D in get_tree().get_nodes_in_group("hurtboxes"):
 		hb.monitoring = false
 	
