@@ -31,16 +31,15 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var center = (f1.position + f2.position) * 0.5
+	center.y = 2
 	var f1_to_f2 = f2.position - f1.position
 	var normal = Vector3(-f1_to_f2.z, 3, f1_to_f2.x)  # y coord determines the angle from which the angle looks at the match
 #	var target = center + (normal * f1_to_f2.length() * 0.1)
 #	$Pivot/Camera3D.position += target - $Pivot/Camera3D.position * 0.1
 #	$Pivot/Camera3D.look_at(center, Vector3(0,1,0))
 	$Pivot.position = center
-	$Pivot/Camera3D.position.z = f1_to_f2.length()
+	$Pivot/Camera3D.position.z = f1_to_f2.length() * 0.75 if f1_to_f2.length() * 0.75 > 7 else 7
 
-func get_centerline() -> Vector3:
-	return f1.position - f2.position
 
 func get_opponent_position(player: int) -> Vector3:
 	return f1.position if player == 1 else f2.position

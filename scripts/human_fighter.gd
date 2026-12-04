@@ -51,8 +51,10 @@ func _physics_process(delta: float) -> void:
 				position -= forward_vector_at_action_start * DASH_SPEED * delta
 			"SIDESTEP_LEFT":
 				position += left_vector_at_action_start * DASH_SPEED * delta
+				face_opponent()
 			"SIDESTEP_RIGHT":
 				position -= left_vector_at_action_start * DASH_SPEED * delta
+				face_opponent()
 		return
 	forward_vector_at_action_start = Vector3.ZERO
 	left_vector_at_action_start = Vector3.ZERO
@@ -97,9 +99,7 @@ func facing_wrt_camera() -> Vector2:
 	var forward = -global_basis.z.normalized()
 	var camera = get_viewport().get_camera_3d()
 	var relative_forward = camera.global_basis.inverse() * forward
-
-	# face toward the opponent
-	look_at(get_parent().get_opponent_position(fighter_number), Vector3.UP)
+	face_opponent()
 	# figure out which where you're facing relative to the camera
 	return Vector2(relative_forward.x, relative_forward.z)
 

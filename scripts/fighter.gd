@@ -46,6 +46,11 @@ func initiate_action(action_type: String):
 	$gorilla/AnimationPlayer.play(action_type)
 	active_animation = true
 
+func face_opponent():
+	var opponent_position = get_parent().get_opponent_position(fighter_number)
+	if opponent_position != position:
+		look_at(opponent_position, Vector3.UP)
+
 func _on_hitbox_spawner_complete() -> void:
 	active_hitboxes = false
 
