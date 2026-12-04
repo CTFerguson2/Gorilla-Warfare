@@ -33,9 +33,9 @@ func _ready() -> void:
 func reset() -> void:
 	f1.position = Vector3(-5,0,-10)
 	f1.rotation = Vector3(0,PI/2,0)
+	f1.life = 3
 	f2.position = Vector3(5,0,-10)
 	f2.rotation = Vector3(0,-PI/2,0)
-	f1.life = 3
 	f2.life = 3
 
 func _process(delta: float) -> void:

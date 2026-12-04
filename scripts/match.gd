@@ -35,3 +35,4 @@ func _on_round_end(winner: bool) -> void:
 
 func victory(winner: bool) -> void:
 	print("player " + ("1" if winner else "2") + " wins!")
+	get_tree().change_scene_to_file("res://scenes/title.tscn")
