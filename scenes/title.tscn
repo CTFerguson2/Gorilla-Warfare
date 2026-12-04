@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://bb542cksfx7dt"]
+
+[ext_resource type="Script" uid="uid://fi7sgfr5e01f" path="res://scripts/title.gd" id="1_4ignj"]
+[ext_resource type="Texture2D" uid="uid://b4qv1a71tv1lo" path="res://textures/title_art_left.png" id="2_b3w7a"]
+[ext_resource type="FontFile" uid="uid://beerro37op0sk" path="res://fonts/Electroharmonix.otf" id="2_p6dhs"]
+[ext_resource type="Texture2D" uid="uid://cekgrm54jtyj0" path="res://textures/title_art_right.png" id="3_4rr2b"]
+[ext_resource type="Theme" uid="uid://c1na73fsngfbd" path="res://themes/button.tres" id="3_pyl7j"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2v3hc"]
+font = ExtResource("2_p6dhs")
+font_size = 100
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 40
+shadow_color = Color(0.9286267, 0, 0.17310292, 0.38039216)
+
+[node name="Title" type="Control" unique_id=1627077288]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4ignj")
+
+[node name="Background" type="ColorRect" parent="." unique_id=164845410]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3862508, 0.38625085, 0.38625085, 1)
+
+[node name="Art_Left" type="TextureRect" parent="." unique_id=537070955]
+layout_mode = 0
+offset_right = 173.0
+offset_bottom = 650.0
+mouse_filter = 2
+texture = ExtResource("2_b3w7a")
+
+[node name="Art_Right" type="TextureRect" parent="." unique_id=424669806]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -173.0
+offset_bottom = 650.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("3_4rr2b")
+
+[node name="Center" type="CenterContainer" parent="." unique_id=336399985]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Menu" type="VBoxContainer" parent="Center" unique_id=1916900207]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Menu" unique_id=811285814]
+layout_mode = 2
+text = "GORILLA WARFARE"
+label_settings = SubResource("LabelSettings_2v3hc")
+horizontal_alignment = 1
+
+[node name="TitleSpacer" type="Control" parent="Center/Menu" unique_id=728451219]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Center/Menu" unique_id=2024599056]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="SinglePlayerButton" type="Button" parent="Center/Menu/Buttons" unique_id=1284249780]
+layout_mode = 2
+theme = ExtResource("3_pyl7j")
+text = "SINGLE PLAYER"
+
+[node name="VersusButton" type="Button" parent="Center/Menu/Buttons" unique_id=1583690280]
+layout_mode = 2
+theme = ExtResource("3_pyl7j")
+text = "VERSUS"
+
+[node name="SettingsButton" type="Button" parent="Center/Menu/Buttons" unique_id=1893331708]
+layout_mode = 2
+theme = ExtResource("3_pyl7j")
+text = "SETTINGS"
+
+[node name="QuitButton" type="Button" parent="Center/Menu/Buttons" unique_id=1760707819]
+layout_mode = 2
+theme = ExtResource("3_pyl7j")
+text = "QUIT"
+
+[connection signal="button_down" from="Center/Menu/Buttons/SinglePlayerButton" to="." method="_on_single_player_button_button_down"]
+[connection signal="button_up" from="Center/Menu/Buttons/SinglePlayerButton" to="." method="_on_single_player_button_button_up"]
+[connection signal="mouse_entered" from="Center/Menu/Buttons/SinglePlayerButton" to="." method="_on_single_player_button_mouse_entered"]
+[connection signal="mouse_exited" from="Center/Menu/Buttons/SinglePlayerButton" to="." method="_on_single_player_button_mouse_exited"]
+[connection signal="pressed" from="Center/Menu/Buttons/SinglePlayerButton" to="." method="_on_single_player_button_pressed"]
+[connection signal="button_down" from="Center/Menu/Buttons/VersusButton" to="." method="_on_versus_button_button_down"]
+[connection signal="button_up" from="Center/Menu/Buttons/VersusButton" to="." method="_on_versus_button_button_up"]
+[connection signal="mouse_entered" from="Center/Menu/Buttons/VersusButton" to="." method="_on_versus_button_mouse_entered"]
+[connection signal="mouse_exited" from="Center/Menu/Buttons/VersusButton" to="." method="_on_versus_button_mouse_exited"]
+[connection signal="pressed" from="Center/Menu/Buttons/VersusButton" to="." method="_on_versus_button_pressed"]
+[connection signal="button_down" from="Center/Menu/Buttons/SettingsButton" to="." method="_on_settings_button_button_down"]
+[connection signal="button_up" from="Center/Menu/Buttons/SettingsButton" to="." method="_on_settings_button_button_up"]
+[connection signal="mouse_entered" from="Center/Menu/Buttons/SettingsButton" to="." method="_on_settings_button_mouse_entered"]
+[connection signal="mouse_exited" from="Center/Menu/Buttons/SettingsButton" to="." method="_on_settings_button_mouse_exited"]
+[connection signal="pressed" from="Center/Menu/Buttons/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="button_down" from="Center/Menu/Buttons/QuitButton" to="." method="_on_quit_button_button_down"]
+[connection signal="button_up" from="Center/Menu/Buttons/QuitButton" to="." method="_on_quit_button_button_up"]
+[connection signal="mouse_entered" from="Center/Menu/Buttons/QuitButton" to="." method="_on_quit_button_mouse_entered"]
+[connection signal="mouse_exited" from="Center/Menu/Buttons/QuitButton" to="." method="_on_quit_button_mouse_exited"]
+[connection signal="pressed" from="Center/Menu/Buttons/QuitButton" to="." method="_on_quit_button_pressed"]

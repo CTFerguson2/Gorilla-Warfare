@@ -17,7 +17,7 @@ func _init(f1_human: bool = true, f2_human: bool = true) -> void:
 	if f2_human:
 		f2 = human_scene.instantiate()
 		f2.fighter_number = 1
-		f2.controller_id = 1
+		f2.controller_id = -1
 	else:
 		pass #f2 = ai_scene.instantiate()
 	f2.dead.connect(f2_dead)
