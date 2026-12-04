@@ -19,25 +19,28 @@ func _physics_process(delta: float) -> void:
 # Input is still placed in the buffer regardless of whether you're actionable or not
 	if throw_locked:
 		return
+	# prefix for individual player actions (for individual button assignments)
+	var input_prefix := "p1_" if fighter_number == 0 else "p2_"
 	var direction = Vector2.ZERO
-	if is_action_pressed("stick_down"):
+	if is_action_pressed(input_prefix + "down"):	
 		direction += Vector2.DOWN
-	if is_action_pressed("stick_up"):
+	if is_action_pressed(input_prefix + "up"):
 		direction += Vector2.UP
-	if is_action_pressed("stick_left"):
+	if is_action_pressed(input_prefix + "left"):
 		direction += Vector2.LEFT
-	if is_action_pressed("stick_right"):
+	if is_action_pressed(input_prefix + "right"):
 		direction += Vector2.RIGHT
 	stick_buffer.push_front(direction)
 	stick_buffer.pop_back()
 	var button = ""
-	if is_action_pressed("punch"):
+	if is_action_pressed(input_prefix + "punch"):
 		button = "PUNCH"
-	elif is_action_pressed("kick"):
+	elif is_action_pressed(input_prefix + "kick"):
 		button = "KICK"
-	elif is_action_pressed("grab"):
+	# put in these safeguards for now until the animations are made so it doesn't crash while i'm testing input mapping
+	elif is_action_pressed(input_prefix + "grab") and $gorilla/AnimationPlayer.has_animation(&"GRAB"):
 		button = "GRAB"
-	elif is_action_pressed("taunt"):
+	elif is_action_pressed(input_prefix + "taunt") and $gorilla/AnimationPlayer.has_animation(&"TAUNT"):
 		button = "TAUNT"
 	input_buffer.push_front(button)
 	input_buffer.pop_back()
@@ -85,6 +88,14 @@ func _physics_process(delta: float) -> void:
 
 func is_action_pressed(action: String) -> bool:
 	for event in InputMap.action_get_events(action):
+		if controller_id == -1:
+			if event is InputEventKey:
+				if event.physical_keycode != 0:
+					if Input.is_physical_key_pressed(event.physical_keycode):
+						return true
+				elif Input.is_key_pressed(event.keycode):
+					return true
+			continue
 		if event is InputEventJoypadButton:
 			return Input.is_joy_button_pressed(controller_id, event.button_index)
 		if event is InputEventJoypadMotion:
