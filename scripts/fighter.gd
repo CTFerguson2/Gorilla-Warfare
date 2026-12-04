@@ -25,7 +25,10 @@ var active_hitboxes: bool = false
 var active_animation: bool = false
 
 func _ready() -> void:
-	pass
+	for hb: Area3D in get_tree().get_nodes_in_group("hurtboxes"):
+		hb.body_entered.connect(_on_hit)
+		hb.collision_layer = 0  # hurtboxes are not detected by anything
+		hb.set_collision_mask(2 if fighter_number == 0 else 1)  # player 1's hurtboxes scan layer 2, player 2's scan layer 1
 
 func _process(delta: float) -> void:
 	if life <= 0:
@@ -48,7 +51,7 @@ func initiate_action(action_type: String):
 
 func face_opponent():
 	var opponent_position = get_parent().get_opponent_position(fighter_number)
-	if opponent_position != position:
+	if opponent_position != global_position:
 		look_at(opponent_position, Vector3.UP)
 
 func _on_hitbox_spawner_complete() -> void:
@@ -56,3 +59,17 @@ func _on_hitbox_spawner_complete() -> void:
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	active_animation = false
+	if anim_name == "HITSTUN":
+		for hb: Area3D in get_tree().get_nodes_in_group("hurtboxes"):
+			hb.monitoring = true
+
+func _on_hit(other: Area3D) -> void:
+	match(other.get_meta("type")):
+		"grab":
+			life = 0
+			#TODO add grab handling
+		"attack":
+			life-=1
+			initiate_action("HITSTUN")
+	for hb: Area3D in get_tree().get_nodes_in_group("hurtboxes"):
+		hb.monitoring = false

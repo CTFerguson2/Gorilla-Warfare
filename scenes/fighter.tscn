@@ -28,7 +28,7 @@ script = ExtResource("1_a4q2m")
 [node name="gorilla" parent="." unique_id=642905190 instance=ExtResource("3_38ety")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2, 0)
 
-[node name="Skeleton3D" parent="gorilla/Armature" parent_id_path=PackedInt32Array(642905190, 114800682) index="0" unique_id=1183569720]
+[node name="Skeleton3D" parent="gorilla/Armature" parent_id_path=PackedInt32Array(642905190, 1836717273) index="0" unique_id=1802734461]
 bones/0/position = Vector3(0.6466142, -1.5631033, -1.0753156)
 bones/0/rotation = Quaternion(-0.011985235, 0.5071517, 0.8614023, 0.025288938)
 bones/0/scale = Vector3(1, 0.9999999, 0.9999998)
@@ -67,7 +67,7 @@ bones/26/rotation = Quaternion(-0.1442827, 0.46710598, 0.86969936, -0.06795314)
 bones/27/rotation = Quaternion(0.24175097, -0.33550227, 0.13829586, 0.8999272)
 bones/28/rotation = Quaternion(-0.34364364, -0.057923064, 0.014939661, 0.9371931)
 
-[node name="head" parent="gorilla/Armature/Skeleton3D" index="0" unique_id=401794070]
+[node name="head" parent="gorilla/Armature/Skeleton3D" index="0" unique_id=54394993]
 transform = Transform3D(0.9987429, -0.028237682, -0.04141497, 0.011378489, 0.9323741, -0.36131573, 0.048817195, 0.36039022, 0.9315234, 0.06479468, 1.1367732, 0.50423676)
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" index="2" unique_id=1417393502]
@@ -75,9 +75,9 @@ transform = Transform3D(0.9987429, -0.028237682, -0.04141497, 0.011378489, 0.932
 bone_name = "head"
 bone_idx = 28
 
-[node name="Area3D" type="Area3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D" unique_id=1129214915]
+[node name="Area3D" type="Area3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D" unique_id=1129214915 groups=["hurtboxes"]]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D/Area3D" unique_id=577706386 groups=["hurtboxes"]]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D/Area3D" unique_id=577706386]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.175)
 shape = SubResource("SphereShape3D_velac")
 
@@ -86,9 +86,9 @@ transform = Transform3D(-0.7971851, 0.56468225, 0.21361154, -0.45598382, -0.7950
 bone_name = "hand_ik.R"
 bone_idx = 26
 
-[node name="Area3D" type="Area3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D2" unique_id=1883821406]
+[node name="Area3D" type="Area3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D2" unique_id=1883821406 groups=["hurtboxes"]]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D2/Area3D" unique_id=1766920401 groups=["hurtboxes"]]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D2/Area3D" unique_id=1766920401]
 shape = SubResource("SphereShape3D_wj7bd")
 
 [node name="BoneAttachment3D3" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" index="4" unique_id=618818423]
@@ -96,9 +96,9 @@ transform = Transform3D(-0.8938204, -0.3561681, 0.27245003, 0.29246798, -0.92358
 bone_name = "hand_ik.L"
 bone_idx = 25
 
-[node name="Area3D" type="Area3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D3" unique_id=136307193]
+[node name="Area3D" type="Area3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D3" unique_id=136307193 groups=["hurtboxes"]]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D3/Area3D" unique_id=750641340 groups=["hurtboxes"]]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D3/Area3D" unique_id=750641340]
 shape = SubResource("SphereShape3D_pnlk3")
 
 [node name="BoneAttachment3D4" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" index="5" unique_id=1739662871]
@@ -106,9 +106,9 @@ transform = Transform3D(-0.9984338, -0.05572456, 0.005002438, 0.031411238, -0.48
 bone_name = "foot_ik.L"
 bone_idx = 0
 
-[node name="Area3D" type="Area3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D4" unique_id=1837344085]
+[node name="Area3D" type="Area3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D4" unique_id=1837344085 groups=["hurtboxes"]]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D4/Area3D" unique_id=189527930 groups=["hurtboxes"]]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D4/Area3D" unique_id=189527930]
 transform = Transform3D(0.99991244, 0.0031911917, 0.014252192, 0.0006021187, 0.9660431, -0.25843036, -0.014592906, 0.2584054, 0.96594703, -0.01327616, 0.24058521, 0.030205846)
 shape = SubResource("CapsuleShape3D_dpbmb")
 
@@ -117,9 +117,9 @@ transform = Transform3D(-0.9989811, -0.034667622, 0.028896304, 0.041202385, -0.4
 bone_name = "foot_ik.R"
 bone_idx = 1
 
-[node name="Area3D" type="Area3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D5" unique_id=934761941]
+[node name="Area3D" type="Area3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D5" unique_id=934761941 groups=["hurtboxes"]]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D5/Area3D" unique_id=1998994752 groups=["hurtboxes"]]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D5/Area3D" unique_id=1998994752]
 transform = Transform3D(0.99991244, 0.0031911917, 0.014252192, 0.0006021187, 0.9660431, -0.25843036, -0.014592906, 0.2584054, 0.96594703, -0.01327616, 0.24058521, 0.030205846)
 shape = SubResource("CapsuleShape3D_dpbmb")
 
@@ -128,13 +128,13 @@ transform = Transform3D(0.9995018, 0.031334788, -0.0037531806, -0.0312676, 0.999
 bone_name = "pelvis"
 bone_idx = 4
 
-[node name="Area3D" type="Area3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D6" unique_id=500231312]
+[node name="Area3D" type="Area3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D6" unique_id=500231312 groups=["hurtboxes"]]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D6/Area3D" unique_id=545241214 groups=["hurtboxes"]]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="gorilla/Armature/Skeleton3D/BoneAttachment3D6/Area3D" unique_id=545241214]
 transform = Transform3D(0.9997262, 0.01119189, 0.020545378, 0.0060233194, 0.72543496, -0.68826413, -0.022607308, 0.68819946, 0.72516906, -0.014773548, 0.52880037, 0.48057222)
 shape = SubResource("CapsuleShape3D_velac")
 
-[node name="AnimationPlayer" parent="gorilla" index="2" unique_id=189122804]
+[node name="AnimationPlayer" parent="gorilla" index="2" unique_id=611263331]
 speed_scale = 1.5
 
 [connection signal="complete" from="HitboxSpawner" to="." method="_on_hitbox_spawner_complete"]
