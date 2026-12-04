@@ -1,0 +1,417 @@
+[gd_scene format=3 uid="uid://dj0xdywqtq5to"]
+
+[ext_resource type="FontFile" uid="uid://beerro37op0sk" path="res://fonts/Electroharmonix.otf" id="1_5p8wc"]
+[ext_resource type="Texture2D" uid="uid://cekgrm54jtyj0" path="res://textures/title_art_right.png" id="1_f4mfi"]
+[ext_resource type="Script" uid="uid://c77bcob6cf3rr" path="res://scripts/settings.gd" id="1_gis3k"]
+[ext_resource type="Theme" uid="uid://c1na73fsngfbd" path="res://themes/button.tres" id="2_r6d6q"]
+[ext_resource type="FontFile" uid="uid://b30v525mpp5uf" path="res://fonts/Column.ttf" id="3_6wm04"]
+[ext_resource type="Theme" uid="uid://g5pqmlat6awl" path="res://themes/slider.tres" id="5_es4n0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_i4mcs"]
+font = ExtResource("1_5p8wc")
+font_size = 70
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8gha5"]
+font = ExtResource("3_6wm04")
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_gis3k"]
+font = ExtResource("3_6wm04")
+font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_83j8s"]
+font_size = 20
+
+[node name="Settings" type="Control" unique_id=871128194]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gis3k")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1251408390]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3862508, 0.38625085, 0.38625085, 1)
+
+[node name="Art_Left" type="TextureRect" parent="." unique_id=578209774]
+layout_mode = 0
+offset_right = 173.0
+offset_bottom = 650.0
+mouse_filter = 2
+texture = ExtResource("1_f4mfi")
+flip_h = true
+
+[node name="Art_Right" type="TextureRect" parent="." unique_id=1672200751]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -173.0
+offset_bottom = 650.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("1_f4mfi")
+flip_v = true
+
+[node name="Page" type="MarginContainer" parent="." unique_id=682882237]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 148
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 167
+theme_override_constants/margin_bottom = 24
+
+[node name="Layout" type="VBoxContainer" parent="Page" unique_id=1661972748]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Header" type="HBoxContainer" parent="Page/Layout" unique_id=967242277]
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="Page/Layout/Header" unique_id=1566781359]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SETTINGS"
+label_settings = SubResource("LabelSettings_i4mcs")
+
+[node name="BackButton" type="Button" parent="Page/Layout/Header" unique_id=691965644]
+custom_minimum_size = Vector2(112, 40)
+layout_mode = 2
+theme = ExtResource("2_r6d6q")
+text = "BACK"
+
+[node name="ContentMargin" type="MarginContainer" parent="Page/Layout" unique_id=2081261970]
+layout_mode = 2
+theme_override_constants/margin_left = 42
+theme_override_constants/margin_right = 42
+
+[node name="Content" type="VBoxContainer" parent="Page/Layout/ContentMargin" unique_id=165308697]
+layout_mode = 2
+theme_override_constants/separation = -6
+
+[node name="AudioGrid" type="GridContainer" parent="Page/Layout/ContentMargin/Content" unique_id=1132214828]
+layout_mode = 2
+theme_override_constants/h_separation = 31
+theme_override_constants/v_separation = 0
+columns = 2
+
+[node name="MasterLabel" type="Label" parent="Page/Layout/ContentMargin/Content/AudioGrid" unique_id=435083136]
+layout_mode = 2
+text = "MASTER VOLUME"
+label_settings = SubResource("LabelSettings_8gha5")
+vertical_alignment = 1
+
+[node name="MasterSlider" type="HSlider" parent="Page/Layout/ContentMargin/Content/AudioGrid" unique_id=205368872]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = ExtResource("5_es4n0")
+value = 100.0
+
+[node name="MusicLabel" type="Label" parent="Page/Layout/ContentMargin/Content/AudioGrid" unique_id=919491382]
+layout_mode = 2
+text = "MUSIC VOLUME"
+label_settings = SubResource("LabelSettings_8gha5")
+vertical_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="Page/Layout/ContentMargin/Content/AudioGrid" unique_id=2082035800]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = ExtResource("5_es4n0")
+value = 100.0
+
+[node name="EffectsLabel" type="Label" parent="Page/Layout/ContentMargin/Content/AudioGrid" unique_id=1041943023]
+layout_mode = 2
+text = "EFFECTS VOLUME"
+label_settings = SubResource("LabelSettings_8gha5")
+vertical_alignment = 1
+
+[node name="EffectsSlider" type="HSlider" parent="Page/Layout/ContentMargin/Content/AudioGrid" unique_id=1241908990]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = ExtResource("5_es4n0")
+value = 100.0
+
+[node name="ControlsSection" type="VBoxContainer" parent="Page/Layout/ContentMargin/Content" unique_id=1176124699]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+
+[node name="ControlsHeading" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection" unique_id=136872431]
+layout_mode = 2
+text = "CONTROLS"
+label_settings = SubResource("LabelSettings_gis3k")
+horizontal_alignment = 1
+
+[node name="PlayerPanels" type="HBoxContainer" parent="Page/Layout/ContentMargin/Content/ControlsSection" unique_id=624732767]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Player1Panel" type="VBoxContainer" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels" unique_id=547798310]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BindingsGrid" type="GridContainer" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel" unique_id=365690011]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 2
+columns = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid" unique_id=1176442879]
+layout_mode = 2
+
+[node name="Player1Label" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid/HBoxContainer" unique_id=943335383]
+layout_mode = 2
+text = "PLAYER 1     "
+
+[node name="ResetButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid/HBoxContainer" unique_id=708904860]
+layout_mode = 2
+text = "RESET"
+
+[node name="InputType" type="OptionButton" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid" unique_id=177161848]
+custom_minimum_size = Vector2(144, 36)
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "Keyboard"
+popup/item_0/id = 0
+popup/item_1/text = "Controller"
+popup/item_1/id = 1
+
+[node name="UpLabel" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid" unique_id=248666573]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "UP"
+label_settings = SubResource("LabelSettings_83j8s")
+
+[node name="UpButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid" unique_id=533005813]
+custom_minimum_size = Vector2(144, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="LeftLabel" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid" unique_id=304162572]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "LEFT"
+label_settings = SubResource("LabelSettings_83j8s")
+
+[node name="LeftButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid" unique_id=280646346]
+custom_minimum_size = Vector2(144, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="DownLabel" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid" unique_id=2080863486]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DOWN"
+label_settings = SubResource("LabelSettings_83j8s")
+
+[node name="DownButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid" unique_id=968849862]
+custom_minimum_size = Vector2(144, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="RightLabel" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid" unique_id=1441892774]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "RIGHT"
+label_settings = SubResource("LabelSettings_83j8s")
+
+[node name="RightButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid" unique_id=1274095833]
+custom_minimum_size = Vector2(144, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="PunchLabel" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid" unique_id=1760726429]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "PUNCH"
+label_settings = SubResource("LabelSettings_83j8s")
+
+[node name="PunchButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid" unique_id=1618987615]
+custom_minimum_size = Vector2(144, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="KickLabel" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid" unique_id=2139316849]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "KICK"
+label_settings = SubResource("LabelSettings_83j8s")
+
+[node name="KickButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid" unique_id=2111392170]
+custom_minimum_size = Vector2(144, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="GrabLabel" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid" unique_id=1305443007]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "GRAB"
+label_settings = SubResource("LabelSettings_83j8s")
+
+[node name="GrabButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid" unique_id=1201864168]
+custom_minimum_size = Vector2(144, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="TauntLabel" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid" unique_id=1908363517]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "TAUNT"
+label_settings = SubResource("LabelSettings_83j8s")
+
+[node name="TauntButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid" unique_id=1285056119]
+custom_minimum_size = Vector2(144, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="Player2Panel" type="VBoxContainer" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels" unique_id=1701343479]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BindingsGrid" type="GridContainer" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel" unique_id=2108449789]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 2
+columns = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=1060228082]
+layout_mode = 2
+
+[node name="Player2Label" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid/HBoxContainer" unique_id=570442747]
+layout_mode = 2
+text = "PLAYER 2     "
+
+[node name="ResetButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid/HBoxContainer" unique_id=2044149775]
+layout_mode = 2
+text = "RESET"
+
+[node name="InputType" type="OptionButton" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=909138029]
+custom_minimum_size = Vector2(144, 36)
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "Keyboard"
+popup/item_0/id = 0
+popup/item_1/text = "Controller"
+popup/item_1/id = 1
+
+[node name="UpLabel" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=2051948195]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "UP"
+label_settings = SubResource("LabelSettings_83j8s")
+
+[node name="UpButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=1645362816]
+custom_minimum_size = Vector2(144, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="LeftLabel" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=478856616]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "LEFT"
+label_settings = SubResource("LabelSettings_83j8s")
+
+[node name="LeftButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=2014470709]
+custom_minimum_size = Vector2(144, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="DownLabel" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=486714610]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DOWN"
+label_settings = SubResource("LabelSettings_83j8s")
+
+[node name="DownButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=1612121056]
+custom_minimum_size = Vector2(144, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="RightLabel" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=2131233930]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "RIGHT"
+label_settings = SubResource("LabelSettings_83j8s")
+
+[node name="RightButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=227925732]
+custom_minimum_size = Vector2(144, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="PunchLabel" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=748083541]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "PUNCH"
+label_settings = SubResource("LabelSettings_83j8s")
+
+[node name="PunchButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=1043823644]
+custom_minimum_size = Vector2(144, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="KickLabel" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=17024659]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "KICK"
+label_settings = SubResource("LabelSettings_83j8s")
+
+[node name="KickButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=90219056]
+custom_minimum_size = Vector2(144, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="GrabLabel" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=1989929198]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "GRAB"
+label_settings = SubResource("LabelSettings_83j8s")
+
+[node name="GrabButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=700518672]
+custom_minimum_size = Vector2(144, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="TauntLabel" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=2103500167]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "TAUNT"
+label_settings = SubResource("LabelSettings_83j8s")
+
+[node name="TauntButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=2107840606]
+custom_minimum_size = Vector2(144, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="BindingStatus" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection" unique_id=25139791]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[connection signal="button_down" from="Page/Layout/Header/BackButton" to="." method="_on_back_button_button_down"]
+[connection signal="button_up" from="Page/Layout/Header/BackButton" to="." method="_on_back_button_button_up"]
+[connection signal="mouse_entered" from="Page/Layout/Header/BackButton" to="." method="_on_back_button_mouse_entered"]
+[connection signal="mouse_exited" from="Page/Layout/Header/BackButton" to="." method="_on_back_button_mouse_exited"]
+[connection signal="pressed" from="Page/Layout/Header/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid/HBoxContainer/ResetButton" to="." method="_on_p1_reset_pressed"]
+[connection signal="item_selected" from="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid/InputType" to="." method="_on_p1_input_type_selected"]
+[connection signal="pressed" from="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid/HBoxContainer/ResetButton" to="." method="_on_p2_reset_pressed"]
+[connection signal="item_selected" from="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid/InputType" to="." method="_on_p2_input_type_selected"]
