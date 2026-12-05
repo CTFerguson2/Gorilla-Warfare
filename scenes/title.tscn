@@ -105,7 +105,7 @@ text = "SINGLE PLAYER"
 [node name="TutorialButton" type="Button" parent="Center/Menu/Buttons" unique_id=2122472123]
 layout_mode = 2
 theme = ExtResource("3_pyl7j")
-text = "ABOUT"
+text = "HOW TO PLAY"
 
 [node name="VersusButton" type="Button" parent="Center/Menu/Buttons" unique_id=1583690280]
 layout_mode = 2
@@ -188,16 +188,30 @@ layout_mode = 2
 theme = ExtResource("3_pyl7j")
 text = "CANCEL"
 
+[node name="TutorialPopup" type="AcceptDialog" parent="." unique_id=878434064]
+title = "How to Play"
+ok_button_text = "Got it"
+dialog_text = "Choose Versus to play against a friend on the same screen.
+Share a keyboard, use a keyboard and controller, or connect two controllers.
+
+Each fighter starts every round with 3 health.
+Win 3 rounds to win the match.
+
+Open Settings to check or customize either player’s controls.
+Press Esc or controller Start during a match to pause.
+
+Single Player is planned for a future update!"
+
 [connection signal="button_down" from="Center/Menu/Buttons/SinglePlayerButton" to="." method="_on_single_player_button_button_down"]
 [connection signal="button_up" from="Center/Menu/Buttons/SinglePlayerButton" to="." method="_on_single_player_button_button_up"]
 [connection signal="mouse_entered" from="Center/Menu/Buttons/SinglePlayerButton" to="." method="_on_single_player_button_mouse_entered"]
 [connection signal="mouse_exited" from="Center/Menu/Buttons/SinglePlayerButton" to="." method="_on_single_player_button_mouse_exited"]
 [connection signal="pressed" from="Center/Menu/Buttons/SinglePlayerButton" to="." method="_on_single_player_button_pressed"]
-[connection signal="button_down" from="Center/Menu/Buttons/TutorialButton" to="." method="_on_single_player_button_button_down"]
-[connection signal="button_up" from="Center/Menu/Buttons/TutorialButton" to="." method="_on_single_player_button_button_up"]
-[connection signal="mouse_entered" from="Center/Menu/Buttons/TutorialButton" to="." method="_on_single_player_button_mouse_entered"]
-[connection signal="mouse_exited" from="Center/Menu/Buttons/TutorialButton" to="." method="_on_single_player_button_mouse_exited"]
-[connection signal="pressed" from="Center/Menu/Buttons/TutorialButton" to="." method="_on_single_player_button_pressed"]
+[connection signal="button_down" from="Center/Menu/Buttons/TutorialButton" to="." method="_on_tutorial_button_button_down"]
+[connection signal="button_up" from="Center/Menu/Buttons/TutorialButton" to="." method="_on_tutorial_button_button_up"]
+[connection signal="mouse_entered" from="Center/Menu/Buttons/TutorialButton" to="." method="_on_tutorial_button_mouse_entered"]
+[connection signal="mouse_exited" from="Center/Menu/Buttons/TutorialButton" to="." method="_on_tutorial_button_mouse_exited"]
+[connection signal="pressed" from="Center/Menu/Buttons/TutorialButton" to="." method="_on_tutorial_button_pressed"]
 [connection signal="button_down" from="Center/Menu/Buttons/VersusButton" to="." method="_on_versus_button_button_down"]
 [connection signal="button_up" from="Center/Menu/Buttons/VersusButton" to="." method="_on_versus_button_button_up"]
 [connection signal="mouse_entered" from="Center/Menu/Buttons/VersusButton" to="." method="_on_versus_button_mouse_entered"]
