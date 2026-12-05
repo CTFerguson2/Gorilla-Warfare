@@ -5,6 +5,7 @@
 [ext_resource type="FontFile" uid="uid://beerro37op0sk" path="res://fonts/Electroharmonix.otf" id="2_p6dhs"]
 [ext_resource type="Texture2D" uid="uid://cekgrm54jtyj0" path="res://textures/title_art_right.png" id="3_4rr2b"]
 [ext_resource type="Theme" uid="uid://c1na73fsngfbd" path="res://themes/button.tres" id="3_pyl7j"]
+[ext_resource type="FontFile" uid="uid://b30v525mpp5uf" path="res://fonts/Column.ttf" id="6_4rr2b"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_2v3hc"]
 font = ExtResource("2_p6dhs")
@@ -13,6 +14,25 @@ outline_size = 20
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 40
 shadow_color = Color(0.9286267, 0, 0.17310292, 0.38039216)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yql1r"]
+bg_color = Color(0.3882353, 0, 0, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_left = 24.0
+expand_margin_top = 24.0
+expand_margin_right = 24.0
+expand_margin_bottom = 24.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_8gha5"]
+font = ExtResource("6_4rr2b")
+font_size = 94
+
+[sub_resource type="LabelSettings" id="LabelSettings_4rr2b"]
+font = ExtResource("6_4rr2b")
+font_size = 44
 
 [node name="Title" type="Control" unique_id=1627077288]
 layout_mode = 3
@@ -96,6 +116,72 @@ layout_mode = 2
 theme = ExtResource("3_pyl7j")
 text = "QUIT"
 
+[node name="VersusSetup" type="Control" parent="." unique_id=726611300]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="VersusSetup" unique_id=1301769540]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4509804)
+
+[node name="CenterContainer" type="CenterContainer" parent="VersusSetup" unique_id=435604358]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VersusSetup/CenterContainer" unique_id=753482690]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yql1r")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VersusSetup/CenterContainer/PanelContainer" unique_id=608872966]
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="VersusSetup/CenterContainer/PanelContainer/VBoxContainer" unique_id=246782571]
+layout_mode = 2
+text = "LOCAL VERSUS"
+label_settings = SubResource("LabelSettings_8gha5")
+horizontal_alignment = 1
+
+[node name="MixedButton" type="Button" parent="VersusSetup/CenterContainer/PanelContainer/VBoxContainer" unique_id=437269284]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("3_pyl7j")
+text = "KEYBOARD + CONTROLLER"
+
+[node name="TwoControllersButton" type="Button" parent="VersusSetup/CenterContainer/PanelContainer/VBoxContainer" unique_id=112715507]
+layout_mode = 2
+theme = ExtResource("3_pyl7j")
+text = "TWO CONTROLLERS"
+
+[node name="SharedKeyboardButton" type="Button" parent="VersusSetup/CenterContainer/PanelContainer/VBoxContainer" unique_id=1884098327]
+layout_mode = 2
+theme = ExtResource("3_pyl7j")
+text = "SHARED KEYBOARD"
+
+[node name="JoinStatus" type="Label" parent="VersusSetup/CenterContainer/PanelContainer/VBoxContainer" unique_id=1380053845]
+unique_name_in_owner = true
+layout_mode = 2
+label_settings = SubResource("LabelSettings_4rr2b")
+horizontal_alignment = 1
+
+[node name="CancelButton" type="Button" parent="VersusSetup/CenterContainer/PanelContainer/VBoxContainer" unique_id=1927303749]
+layout_mode = 2
+theme = ExtResource("3_pyl7j")
+text = "CANCEL"
+
 [connection signal="button_down" from="Center/Menu/Buttons/SinglePlayerButton" to="." method="_on_single_player_button_button_down"]
 [connection signal="button_up" from="Center/Menu/Buttons/SinglePlayerButton" to="." method="_on_single_player_button_button_up"]
 [connection signal="mouse_entered" from="Center/Menu/Buttons/SinglePlayerButton" to="." method="_on_single_player_button_mouse_entered"]
@@ -116,3 +202,7 @@ text = "QUIT"
 [connection signal="mouse_entered" from="Center/Menu/Buttons/QuitButton" to="." method="_on_quit_button_mouse_entered"]
 [connection signal="mouse_exited" from="Center/Menu/Buttons/QuitButton" to="." method="_on_quit_button_mouse_exited"]
 [connection signal="pressed" from="Center/Menu/Buttons/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="VersusSetup/CenterContainer/PanelContainer/VBoxContainer/MixedButton" to="." method="_on_mixed_button_pressed"]
+[connection signal="pressed" from="VersusSetup/CenterContainer/PanelContainer/VBoxContainer/TwoControllersButton" to="." method="_on_two_controllers_button_pressed"]
+[connection signal="pressed" from="VersusSetup/CenterContainer/PanelContainer/VBoxContainer/SharedKeyboardButton" to="." method="_on_shared_keyboard_button_pressed"]
+[connection signal="pressed" from="VersusSetup/CenterContainer/PanelContainer/VBoxContainer/CancelButton" to="." method="_on_cancel_button_pressed"]

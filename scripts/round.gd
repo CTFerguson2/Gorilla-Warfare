@@ -63,7 +63,13 @@ func _process(delta: float) -> void:
 		weight
 	)
 
-
+func set_player_devices(player_one_device: int, player_two_device: int) -> void:
+	var player_one := f1 as HumanFighter
+	var player_two := f2 as HumanFighter
+	if player_one != null:
+		player_one.controller_id = player_one_device
+	if player_two != null:
+		player_two.controller_id = player_two_device
 
 func get_opponent_position(player: int) -> Vector3:
 	return f1.position if player == 1 else f2.position
