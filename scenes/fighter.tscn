@@ -2814,57 +2814,50 @@ script = ExtResource("1_a4q2m")
 [node name="gorilla" parent="." unique_id=642905190 instance=ExtResource("3_38ety")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2, 0)
 
-[node name="Skeleton3D" parent="gorilla/Armature" parent_id_path=PackedInt32Array(642905190, 96552379) index="0" unique_id=953073074]
-bones/0/position = Vector3(1.4625217e-09, -0.48432726, -0.9660449)
-bones/0/rotation = Quaternion(-0.008365086, -0.0020078497, -0.015653092, 0.9998405)
+[node name="Skeleton3D" parent="gorilla/Armature" parent_id_path=PackedInt32Array(642905190, 849521904) index="0" unique_id=1205127443]
+bones/0/position = Vector3(0.6466142, -1.5631033, -1.0753156)
+bones/0/rotation = Quaternion(-0.011985235, 0.5071517, 0.8614023, 0.025288938)
 bones/0/scale = Vector3(1, 0.9999999, 0.9999998)
 bones/1/position = Vector3(-0.56404465, -1.596317, -0.8199136)
-bones/1/rotation = Quaternion(0.47295654, -0.0077372594, 0.0021621217, 0.88104916)
+bones/1/rotation = Quaternion(0.0030881462, 0.5290199, 0.8483092, 0.022359183)
 bones/2/position = Vector3(0.4037698, -0.9414673, -0.031786922)
-bones/2/rotation = Quaternion(-0.20162769, 0.3997575, -0.11198943, 0.88712937)
 bones/3/position = Vector3(-0.4037698, -0.9414673, -0.031786922)
-bones/3/rotation = Quaternion(0.24175097, -0.33550227, 0.13829586, 0.8999272)
 bones/4/position = Vector3(1.4625217e-09, -0.48432726, -0.9660449)
-bones/4/rotation = Quaternion(-0.34364364, -0.057923064, 0.014939661, 0.9371931)
-bones/5/rotation = Quaternion(0.2668663, -0.26275396, -0.66062015, 0.65063345)
-bones/6/rotation = Quaternion(0.2094917, -0.24458559, -0.56018984, 0.7632027)
-bones/6/scale = Vector3(0.9999999, 1.0000004, 1.0000001)
-bones/7/rotation = Quaternion(0.0025167349, 0.016767485, 0.00029410902, 0.99985623)
-bones/8/rotation = Quaternion(-0.19072779, -0.14223972, -0.27989605, 0.9300801)
-bones/9/rotation = Quaternion(-0.3280582, -0.3287494, 0.70990175, 0.52947253)
-bones/10/rotation = Quaternion(0.48505658, -0.4518989, 0.0519257, 0.74686766)
-bones/11/rotation = Quaternion(0.39387158, -0.0016908506, -0.10613525, 0.9130157)
-bones/12/rotation = Quaternion(0.1327343, 0.664883, 0.07207869, 0.7315169)
-bones/13/position = Vector3(0.37447262, -0.5389811, 1.7151892)
-bones/13/rotation = Quaternion(-0.2882646, 0.06623374, 0.9299562, 0.21839929)
-bones/13/scale = Vector3(0.9999999, 0.9999998, 0.99999964)
-bones/14/rotation = Quaternion(-0.17847742, 0.23341514, 0.90864193, -0.29670396)
-bones/15/position = Vector3(-1.3205686, -0.57781047, -0.31857598)
-bones/15/rotation = Quaternion(-0.1442827, 0.46710598, 0.86969936, -0.06795314)
+bones/4/rotation = Quaternion(-0.008365086, -0.0020078497, -0.015653092, 0.9998405)
+bones/5/rotation = Quaternion(-0.023486435, 0.02918137, 0.91147614, -0.4096439)
+bones/6/rotation = Quaternion(-0.07009847, 0.008795969, -0.27526513, 0.958769)
+bones/6/scale = Vector3(1, 0.9999994, 1.0000002)
+bones/7/rotation = Quaternion(-0.04999654, -0.058937997, 0.037933912, 0.9962869)
+bones/8/rotation = Quaternion(0.56608635, -0.02673154, -0.19528195, 0.80043536)
+bones/9/rotation = Quaternion(0.039656572, 0.024124902, 0.91760254, 0.39477965)
+bones/10/rotation = Quaternion(0.023569863, 0.019651998, 0.3044822, 0.9520236)
+bones/11/rotation = Quaternion(-0.0031201502, 0.019993244, 0.00055065507, 0.9997951)
+bones/12/rotation = Quaternion(0.48541754, 0.06575151, 0.0634481, 0.8694946)
+bones/13/rotation = Quaternion(0.47295654, -0.0077372594, 0.0021621217, 0.88104916)
+bones/14/rotation = Quaternion(-0.20162769, 0.3997575, -0.11198943, 0.88712937)
+bones/15/rotation = Quaternion(0.2668663, -0.26275396, -0.66062015, 0.65063345)
 bones/16/rotation = Quaternion(0.2094917, -0.24458559, -0.56018984, 0.7632027)
 bones/16/scale = Vector3(0.9999999, 1.0000004, 1.0000001)
-bones/17/rotation = Quaternion(-0.023486435, 0.02918137, 0.91147614, -0.4096439)
-bones/18/rotation = Quaternion(-0.07009847, 0.008795969, -0.27526513, 0.958769)
-bones/18/scale = Vector3(1, 0.9999994, 1.0000002)
-bones/19/rotation = Quaternion(-0.04999654, -0.058937997, 0.037933912, 0.9962869)
-bones/20/rotation = Quaternion(0.56608635, -0.02673154, -0.19528195, 0.80043536)
-bones/21/rotation = Quaternion(0.039656572, 0.024124902, 0.91760254, 0.39477965)
-bones/22/rotation = Quaternion(0.023569863, 0.019651998, 0.3044822, 0.9520236)
-bones/23/rotation = Quaternion(-0.0031201502, 0.019993244, 0.00055065507, 0.9997951)
-bones/24/rotation = Quaternion(0.48541754, 0.06575151, 0.0634481, 0.8694946)
-bones/25/position = Vector3(0.6466142, -1.5631033, -1.0753156)
-bones/25/rotation = Quaternion(-0.011985235, 0.5071517, 0.8614023, 0.025288938)
-bones/25/scale = Vector3(1, 0.9999999, 0.9999998)
-bones/26/position = Vector3(0.4037698, -0.9414673, -0.031786922)
-bones/27/position = Vector3(-0.56404465, -1.596317, -0.8199136)
-bones/27/rotation = Quaternion(0.0030881462, 0.5290199, 0.8483092, 0.022359183)
-bones/28/position = Vector3(-0.4037698, -0.9414673, -0.031786922)
+bones/17/rotation = Quaternion(0.0025167349, 0.016767485, 0.00029410902, 0.99985623)
+bones/18/rotation = Quaternion(-0.19072779, -0.14223972, -0.27989605, 0.9300801)
+bones/19/rotation = Quaternion(-0.3280582, -0.3287494, 0.70990175, 0.52947253)
+bones/20/rotation = Quaternion(0.48505658, -0.4518989, 0.0519257, 0.74686766)
+bones/21/rotation = Quaternion(0.39387158, -0.0016908506, -0.10613525, 0.9130157)
+bones/22/rotation = Quaternion(0.1327343, 0.664883, 0.07207869, 0.7315169)
+bones/23/rotation = Quaternion(-0.17847742, 0.23341514, 0.90864193, -0.29670396)
+bones/25/position = Vector3(0.37447262, -0.5389811, 1.7151892)
+bones/25/rotation = Quaternion(-0.2882646, 0.06623374, 0.9299562, 0.21839929)
+bones/25/scale = Vector3(0.9999999, 0.9999998, 0.99999964)
+bones/26/position = Vector3(-1.3205686, -0.57781047, -0.31857598)
+bones/26/rotation = Quaternion(-0.1442827, 0.46710598, 0.86969936, -0.06795314)
+bones/27/rotation = Quaternion(0.24175097, -0.33550227, 0.13829586, 0.8999272)
+bones/28/rotation = Quaternion(-0.34364364, -0.057923064, 0.014939661, 0.9371931)
 
-[node name="head" parent="gorilla/Armature/Skeleton3D" index="0" unique_id=1142655218]
-transform = Transform3D(0.9987429, -0.028237686, -0.041415006, 0.01137846, 0.9323739, -0.36131564, 0.04881717, 0.3603901, 0.9315232, -0.65295815, -2.9244978, -3.6405618)
+[node name="head" parent="gorilla/Armature/Skeleton3D" index="0" unique_id=1807033903]
+transform = Transform3D(0.9987429, -0.028237682, -0.04141497, 0.011378489, 0.9323741, -0.36131573, 0.048817195, 0.36039022, 0.9315234, 0.06479468, 1.1367732, 0.50423676)
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" index="2" unique_id=1417393502]
-transform = Transform3D(-0.9973844, -0.072188966, -0.0035933345, 0.0721221, -0.99726444, 0.01616127, -0.0047501726, 0.015859839, 0.99986285, -0.4037698, -0.9414673, -0.031786922)
+transform = Transform3D(0.9987429, -0.028237682, -0.04141497, 0.011378489, 0.9323741, -0.36131573, 0.048817195, 0.36039022, 0.9315234, 0.06479468, 1.1367732, 0.50423676)
 bone_name = "head"
 bone_idx = 28
 
@@ -2875,7 +2868,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.175)
 shape = SubResource("SphereShape3D_velac")
 
 [node name="BoneAttachment3D2" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" index="3" unique_id=1702056065]
-transform = Transform3D(-0.9973844, 0.072188966, 0.0035933345, -0.0721221, -0.99726444, 0.01616127, 0.0047501726, 0.015859839, 0.99986285, 0.4037698, -0.9414673, -0.031786922)
+transform = Transform3D(-0.7971851, 0.56468225, 0.21361154, -0.45598382, -0.79504085, 0.39998645, 0.39569488, 0.22145998, 0.8912808, -1.1529257, -0.589775, 0.030567318)
 bone_name = "hand_ik.R"
 bone_idx = 26
 
@@ -2885,7 +2878,7 @@ bone_idx = 26
 shape = SubResource("SphereShape3D_wj7bd")
 
 [node name="BoneAttachment3D3" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" index="4" unique_id=618818423]
-transform = Transform3D(-0.9984338, -0.05572456, 0.005002438, 0.031411238, -0.48431522, 0.8743294, -0.04629888, 0.8731171, 0.48530683, 0.6466142, -1.5631033, -1.0753156)
+transform = Transform3D(-0.8938204, -0.3561681, 0.27245003, 0.29246798, -0.92358637, -0.24789184, 0.3399224, -0.14188795, 0.9296882, 1.4884455, -0.7600466, 0.10155219)
 bone_name = "hand_ik.L"
 bone_idx = 25
 
@@ -2895,7 +2888,7 @@ bone_idx = 25
 shape = SubResource("SphereShape3D_pnlk3")
 
 [node name="BoneAttachment3D4" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" index="5" unique_id=1739662871]
-transform = Transform3D(0.9995019, 0.03133478, -0.0037531795, -0.031267602, 0.9993699, 0.016790358, 0.0042769383, -0.016664643, 0.9998518, 1.4625217e-09, -0.48432726, -0.9660449)
+transform = Transform3D(-0.9984338, -0.05572456, 0.005002438, 0.031411238, -0.48431522, 0.8743294, -0.04629888, 0.8731171, 0.48530683, 0.6466142, -1.5631033, -1.0753156)
 bone_name = "foot_ik.L"
 bone_idx = 0
 
@@ -2906,7 +2899,7 @@ transform = Transform3D(0.99991244, 0.0031911917, 0.014252192, 0.0006021187, 0.9
 shape = SubResource("CapsuleShape3D_dpbmb")
 
 [node name="BoneAttachment3D5" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" index="6" unique_id=1678198345]
-transform = Transform3D(0.99920404, 0.003065204, -0.039771833, -0.034507003, 0.566607, -0.8232651, 0.02001153, 0.8239822, 0.5662618, -0.6107066, -2.075769, -1.7616475)
+transform = Transform3D(-0.9989811, -0.034667622, 0.028896304, 0.041202385, -0.4392761, 0.89740664, -0.0184175, 0.897683, 0.44025674, -0.56404465, -1.596317, -0.8199136)
 bone_name = "foot_ik.R"
 bone_idx = 1
 
@@ -2917,7 +2910,7 @@ transform = Transform3D(0.99991244, 0.0031911917, 0.014252192, 0.0006021187, 0.9
 shape = SubResource("CapsuleShape3D_dpbmb")
 
 [node name="BoneAttachment3D6" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" index="7" unique_id=1815621808]
-transform = Transform3D(0.9987429, -0.028237686, -0.041415006, 0.01137846, 0.9323739, -0.36131564, 0.04881717, 0.3603901, 0.9315232, -0.65295815, -2.9244978, -3.6405618)
+transform = Transform3D(0.9995018, 0.031334788, -0.0037531806, -0.0312676, 0.99937016, 0.016790364, 0.004276938, -0.016664647, 0.9998521, 1.4625217e-09, -0.48432726, -0.9660449)
 bone_name = "pelvis"
 bone_idx = 4
 
@@ -2927,7 +2920,7 @@ bone_idx = 4
 transform = Transform3D(0.9997262, 0.01119189, 0.020545378, 0.0060233194, 0.72543496, -0.68826413, -0.022607308, 0.68819946, 0.72516906, -0.014773548, 0.52880037, 0.48057222)
 shape = SubResource("CapsuleShape3D_velac")
 
-[node name="AnimationPlayer" parent="gorilla" index="2" unique_id=1879779974]
+[node name="AnimationPlayer" parent="gorilla" index="2" unique_id=1625310765]
 libraries/ = SubResource("AnimationLibrary_yjmyb")
 speed_scale = 1.5
 

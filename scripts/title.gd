@@ -16,6 +16,8 @@ var join_mode := JoinMode.NONE
 var first_controller := -1
 
 func _ready() -> void:
+	if BattleMusic.playing:
+		BattleMusic.stop()
 	if not MenuMusic.playing:
 		MenuMusic.play()
 	$Center/Menu/Buttons/SinglePlayerButton.grab_focus()
