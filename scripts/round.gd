@@ -28,6 +28,10 @@ func _init(f1_human: bool = true, f2_human: bool = true) -> void:
 	self.add_child(f2)
 
 func _ready() -> void:
+	if MenuMusic.playing:
+		MenuMusic.stop()
+	if not BattleMusic.playing:
+		BattleMusic.play()
 	reset()
 
 func reset() -> void:

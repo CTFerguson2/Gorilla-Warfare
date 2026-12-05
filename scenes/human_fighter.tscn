@@ -3,9 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://bobuyi3kn23mg" path="res://scenes/fighter.tscn" id="1_ngptc"]
 [ext_resource type="Script" uid="uid://bayj46v5hl48b" path="res://scripts/human_fighter.gd" id="1_v664o"]
 [ext_resource type="Animation" uid="uid://d12ci7vwpghek" path="res://blend/Animations/grab.res" id="3_is7pd"]
-[ext_resource type="Animation" uid="uid://dpgke27elp602" path="res://blend/Animations/throw.res" id="4_3qntc"]
-[ext_resource type="Animation" uid="uid://bp6y0yh3b3d1u" path="res://blend/Animations/thrown.res" id="5_uwah6"]
-[ext_resource type="Animation" uid="uid://beu22uhqbw8o2" path="res://blend/Animations/thrown_recover.res" id="6_ou028"]
+[ext_resource type="Animation" uid="uid://csi63qlh3mnna" path="res://blend/Animations/throw.res" id="4_3qntc"]
+[ext_resource type="Animation" uid="uid://bpr0ijcsctsig" path="res://blend/Animations/thrown.res" id="5_uwah6"]
+[ext_resource type="Animation" uid="uid://dkmelmwhs52um" path="res://blend/Animations/thrown_recover.res" id="6_ou028"]
 
 [sub_resource type="Animation" id="Animation_xpxyl"]
 resource_name = "DASH_BACKWARD"
@@ -2798,67 +2798,67 @@ _data = {
 [node name="HumanFighter" unique_id=1523766734 instance=ExtResource("1_ngptc")]
 script = ExtResource("1_v664o")
 
-[node name="@BoneAttachment3D@77453" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 1188350323) index="3" unique_id=1702056065]
+[node name="@BoneAttachment3D@77453" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 543548376) index="3" unique_id=1702056065]
 transform = Transform3D(-0.7971851, 0.56468225, 0.21361154, -0.45598382, -0.79504085, 0.39998645, 0.39569488, 0.22145998, 0.8912808, -1.1529257, -0.589775, 0.030567318)
 bone_name = "hand_ik.R"
 bone_idx = 26
 
-[node name="@BoneAttachment3D@23334" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 1188350323) index="4" unique_id=131581961]
+[node name="@BoneAttachment3D@23334" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 543548376) index="4" unique_id=131581961]
 transform = Transform3D(-0.7971851, 0.56468225, 0.21361154, -0.45598382, -0.79504085, 0.39998645, 0.39569488, 0.22145998, 0.8912808, -1.1529257, -0.589775, 0.030567318)
 bone_name = "hand_ik.R"
 bone_idx = 26
 
-[node name="@BoneAttachment3D@77456" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 1188350323) index="5" unique_id=1739662871]
+[node name="@BoneAttachment3D@77456" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 543548376) index="5" unique_id=1739662871]
 transform = Transform3D(-0.9984338, -0.05572456, 0.005002438, 0.031411238, -0.48431522, 0.8743294, -0.04629888, 0.8731171, 0.48530683, 0.6466142, -1.5631033, -1.0753156)
 bone_name = "foot_ik.L"
 bone_idx = 0
 
-[node name="@BoneAttachment3D@43363" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 1188350323) index="6" unique_id=1055451693]
+[node name="@BoneAttachment3D@43363" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 543548376) index="6" unique_id=1055451693]
 transform = Transform3D(-0.7971851, 0.56468225, 0.21361154, -0.45598382, -0.79504085, 0.39998645, 0.39569488, 0.22145998, 0.8912808, -1.1529257, -0.589775, 0.030567318)
 bone_name = "hand_ik.R"
 bone_idx = 26
 
-[node name="@BoneAttachment3D@77459" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 1188350323) index="7" unique_id=1815621808]
+[node name="@BoneAttachment3D@77459" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 543548376) index="7" unique_id=1815621808]
 transform = Transform3D(0.9995018, 0.031334788, -0.0037531806, -0.0312676, 0.99937016, 0.016790364, 0.004276938, -0.016664647, 0.9998521, 1.4625217e-09, -0.48432726, -0.9660449)
 bone_name = "pelvis"
 bone_idx = 4
 
-[node name="@BoneAttachment3D@23337" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 1188350323) index="8" unique_id=1906328995]
+[node name="@BoneAttachment3D@23337" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 543548376) index="8" unique_id=1906328995]
 transform = Transform3D(-0.9984338, -0.05572456, 0.005002438, 0.031411238, -0.48431522, 0.8743294, -0.04629888, 0.8731171, 0.48530683, 0.6466142, -1.5631033, -1.0753156)
 bone_name = "foot_ik.L"
 bone_idx = 0
 
-[node name="@BoneAttachment3D@24052" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 1188350323) index="9" unique_id=667114427]
+[node name="@BoneAttachment3D@24052" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 543548376) index="9" unique_id=667114427]
 transform = Transform3D(-0.7971851, 0.56468225, 0.21361154, -0.45598382, -0.79504085, 0.39998645, 0.39569488, 0.22145998, 0.8912808, -1.1529257, -0.589775, 0.030567318)
 bone_name = "hand_ik.R"
 bone_idx = 26
 
-[node name="@BoneAttachment3D@23340" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 1188350323) index="10" unique_id=251843652]
+[node name="@BoneAttachment3D@23340" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 543548376) index="10" unique_id=251843652]
 transform = Transform3D(0.9995018, 0.031334788, -0.0037531806, -0.0312676, 0.99937016, 0.016790364, 0.004276938, -0.016664647, 0.9998521, 1.4625217e-09, -0.48432726, -0.9660449)
 bone_name = "pelvis"
 bone_idx = 4
 
-[node name="@BoneAttachment3D@43366" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 1188350323) index="11" unique_id=211702936]
+[node name="@BoneAttachment3D@43366" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 543548376) index="11" unique_id=211702936]
 transform = Transform3D(-0.9984338, -0.05572456, 0.005002438, 0.031411238, -0.48431522, 0.8743294, -0.04629888, 0.8731171, 0.48530683, 0.6466142, -1.5631033, -1.0753156)
 bone_name = "foot_ik.L"
 bone_idx = 0
 
-[node name="@BoneAttachment3D@43369" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 1188350323) index="13" unique_id=1058431666]
+[node name="@BoneAttachment3D@43369" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 543548376) index="13" unique_id=1058431666]
 transform = Transform3D(0.9995018, 0.031334788, -0.0037531806, -0.0312676, 0.99937016, 0.016790364, 0.004276938, -0.016664647, 0.9998521, 1.4625217e-09, -0.48432726, -0.9660449)
 bone_name = "pelvis"
 bone_idx = 4
 
-[node name="@BoneAttachment3D@24055" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 1188350323) index="14" unique_id=1038696085]
+[node name="@BoneAttachment3D@24055" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 543548376) index="14" unique_id=1038696085]
 transform = Transform3D(-0.9984338, -0.05572456, 0.005002438, 0.031411238, -0.48431522, 0.8743294, -0.04629888, 0.8731171, 0.48530683, 0.6466142, -1.5631033, -1.0753156)
 bone_name = "foot_ik.L"
 bone_idx = 0
 
-[node name="@BoneAttachment3D@24058" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 1188350323) index="16" unique_id=2071573854]
+[node name="@BoneAttachment3D@24058" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" parent_id_path=PackedInt32Array(642905190, 543548376) index="16" unique_id=2071573854]
 transform = Transform3D(0.9995018, 0.031334788, -0.0037531806, -0.0312676, 0.99937016, 0.016790364, 0.004276938, -0.016664647, 0.9998521, 1.4625217e-09, -0.48432726, -0.9660449)
 bone_name = "pelvis"
 bone_idx = 4
 
-[node name="AnimationPlayer" parent="gorilla" parent_id_path=PackedInt32Array(642905190) index="2" unique_id=713158908]
+[node name="AnimationPlayer" parent="gorilla" parent_id_path=PackedInt32Array(642905190) index="2" unique_id=532340882]
 libraries/ = SubResource("AnimationLibrary_w6luk")
 
 [node name="ThrowVictimStart" type="Marker3D" parent="." index="2" unique_id=541259325]

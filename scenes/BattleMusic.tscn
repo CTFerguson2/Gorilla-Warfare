@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ch2h7bbj16j1s"]
+
+[ext_resource type="AudioStream" uid="uid://bprkcm3frej6g" path="res://music/battle_music.wav" id="1_elmip"]
+
+[node name="BattleMusic" type="AudioStreamPlayer" unique_id=517649012]
+stream = ExtResource("1_elmip")
+bus = &"Music"

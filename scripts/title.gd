@@ -6,6 +6,8 @@ extends Control
 @onready var quit_button: Button = $Center/Menu/Buttons/QuitButton
 
 func _ready() -> void:
+	if not MenuMusic.playing:
+		MenuMusic.play()
 	$Center/Menu/Buttons/SinglePlayerButton.grab_focus()
 
 # hover tween controls

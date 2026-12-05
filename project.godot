@@ -22,6 +22,8 @@ buses/default_bus_layout="uid://bk76caqwh6c2x"
 [autoload]
 
 GameSettings="*uid://bc73sjge16l7p"
+BattleMusic="*uid://ch2h7bbj16j1s"
+MenuMusic="*uid://dhuqf6k2twoq"
 
 [display]
 
