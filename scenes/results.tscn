@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://dllh7oqkd6tvs"]
+
+[ext_resource type="Texture2D" uid="uid://b4qv1a71tv1lo" path="res://textures/title_art_left.png" id="1_r4wmc"]
+[ext_resource type="Script" uid="uid://n18ggeumq53d" path="res://scripts/results.gd" id="1_s58my"]
+[ext_resource type="FontFile" uid="uid://beerro37op0sk" path="res://fonts/Electroharmonix.otf" id="2_s58my"]
+[ext_resource type="Theme" uid="uid://c1na73fsngfbd" path="res://themes/button.tres" id="3_w6ibn"]
+[ext_resource type="FontFile" uid="uid://b30v525mpp5uf" path="res://fonts/Column.ttf" id="4_w6ibn"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ph3j5"]
+load_path = "res://.godot/imported/title_art_left.png-4007bd76ac16721558a923949f6bbc33.ctex"
+
+[sub_resource type="LabelSettings" id="LabelSettings_2q2pa"]
+font = ExtResource("2_s58my")
+font_size = 100
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 40
+shadow_color = Color(0.9286267, 0, 0.17310292, 0.38039216)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ph3j5"]
+font = ExtResource("4_w6ibn")
+font_size = 80
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_color = Color(0.9286267, 0, 0.17310292, 0.38039216)
+
+[node name="Results" type="Control" unique_id=696507573]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_s58my")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1982304025]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3862508, 0.38625085, 0.38625085, 1)
+
+[node name="Art_Left" type="TextureRect" parent="." unique_id=663990473]
+layout_mode = 0
+offset_right = 173.0
+offset_bottom = 650.0
+mouse_filter = 2
+texture = ExtResource("1_r4wmc")
+flip_v = true
+
+[node name="Art_Right" type="TextureRect" parent="." unique_id=1574240757]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -173.0
+offset_bottom = 650.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = SubResource("CompressedTexture2D_ph3j5")
+flip_h = true
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1673600285]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Center" unique_id=1081156349]
+layout_mode = 2
+
+[node name="Center" type="CenterContainer" parent="Center/Content" unique_id=790515352]
+layout_mode = 2
+
+[node name="Menu" type="VBoxContainer" parent="Center/Content/Center" unique_id=1816777842]
+layout_mode = 2
+
+[node name="WinnerLabel" type="Label" parent="Center/Content/Center/Menu" unique_id=642870228]
+unique_name_in_owner = true
+layout_mode = 2
+text = "PLAYER 1 WINS"
+label_settings = SubResource("LabelSettings_2q2pa")
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="Center/Content/Center/Menu" unique_id=2132070618]
+unique_name_in_owner = true
+layout_mode = 2
+text = "3 - 1"
+label_settings = SubResource("LabelSettings_ph3j5")
+horizontal_alignment = 1
+
+[node name="WinnerArt" type="TextureRect" parent="Center/Content" unique_id=1154908062]
+visible = false
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+stretch_mode = 5
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Content" unique_id=848596329]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="RematchButton" type="Button" parent="Center/Content/Buttons" unique_id=1705474264]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("3_w6ibn")
+text = "REMATCH"
+
+[node name="MainMenuButton" type="Button" parent="Center/Content/Buttons" unique_id=1926083113]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("3_w6ibn")
+text = "MAIN MENU"

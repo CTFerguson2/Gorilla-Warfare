@@ -32,7 +32,7 @@ font_size = 94
 
 [sub_resource type="LabelSettings" id="LabelSettings_4rr2b"]
 font = ExtResource("6_4rr2b")
-font_size = 44
+font_size = 24
 
 [node name="Title" type="Control" unique_id=1627077288]
 layout_mode = 3
@@ -97,9 +97,15 @@ layout_mode = 2
 size_flags_horizontal = 4
 
 [node name="SinglePlayerButton" type="Button" parent="Center/Menu/Buttons" unique_id=1284249780]
+visible = false
 layout_mode = 2
 theme = ExtResource("3_pyl7j")
 text = "SINGLE PLAYER"
+
+[node name="TutorialButton" type="Button" parent="Center/Menu/Buttons" unique_id=2122472123]
+layout_mode = 2
+theme = ExtResource("3_pyl7j")
+text = "ABOUT"
 
 [node name="VersusButton" type="Button" parent="Center/Menu/Buttons" unique_id=1583690280]
 layout_mode = 2
@@ -187,6 +193,11 @@ text = "CANCEL"
 [connection signal="mouse_entered" from="Center/Menu/Buttons/SinglePlayerButton" to="." method="_on_single_player_button_mouse_entered"]
 [connection signal="mouse_exited" from="Center/Menu/Buttons/SinglePlayerButton" to="." method="_on_single_player_button_mouse_exited"]
 [connection signal="pressed" from="Center/Menu/Buttons/SinglePlayerButton" to="." method="_on_single_player_button_pressed"]
+[connection signal="button_down" from="Center/Menu/Buttons/TutorialButton" to="." method="_on_single_player_button_button_down"]
+[connection signal="button_up" from="Center/Menu/Buttons/TutorialButton" to="." method="_on_single_player_button_button_up"]
+[connection signal="mouse_entered" from="Center/Menu/Buttons/TutorialButton" to="." method="_on_single_player_button_mouse_entered"]
+[connection signal="mouse_exited" from="Center/Menu/Buttons/TutorialButton" to="." method="_on_single_player_button_mouse_exited"]
+[connection signal="pressed" from="Center/Menu/Buttons/TutorialButton" to="." method="_on_single_player_button_pressed"]
 [connection signal="button_down" from="Center/Menu/Buttons/VersusButton" to="." method="_on_versus_button_button_down"]
 [connection signal="button_up" from="Center/Menu/Buttons/VersusButton" to="." method="_on_versus_button_button_up"]
 [connection signal="mouse_entered" from="Center/Menu/Buttons/VersusButton" to="." method="_on_versus_button_mouse_entered"]

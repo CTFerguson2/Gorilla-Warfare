@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://cucxt3y88sxa6"]
+
+[ext_resource type="Script" uid="uid://bm0rite2f6hga" path="res://scripts/pause.gd" id="1_m0klm"]
+[ext_resource type="FontFile" uid="uid://b30v525mpp5uf" path="res://fonts/Column.ttf" id="1_r8yp4"]
+[ext_resource type="Theme" uid="uid://c1na73fsngfbd" path="res://themes/button.tres" id="2_m0klm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aicil"]
+bg_color = Color(0.3882353, 0, 0, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_left = 24.0
+expand_margin_top = 24.0
+expand_margin_right = 24.0
+expand_margin_bottom = 24.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_jn4bt"]
+font = ExtResource("1_r8yp4")
+font_size = 94
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1004376473]
+process_mode = 3
+layer = 10
+script = ExtResource("1_m0klm")
+
+[node name="Overlay" type="Control" parent="." unique_id=166018242]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="Overlay" unique_id=676965112]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4509804)
+
+[node name="CenterContainer" type="CenterContainer" parent="Overlay" unique_id=359604773]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Overlay/CenterContainer" unique_id=126967147]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_aicil")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/CenterContainer/PanelContainer" unique_id=285370327]
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="Overlay/CenterContainer/PanelContainer/VBoxContainer" unique_id=150399638]
+layout_mode = 2
+text = "PAUSE"
+label_settings = SubResource("LabelSettings_jn4bt")
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Overlay/CenterContainer/PanelContainer/VBoxContainer" unique_id=982165657]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_m0klm")
+text = "RESUME"
+
+[node name="MainMenuButton" type="Button" parent="Overlay/CenterContainer/PanelContainer/VBoxContainer" unique_id=1005939928]
+layout_mode = 2
+theme = ExtResource("2_m0klm")
+text = "MAIN MENU"
+
+[node name="QuitConfirm" type="ConfirmationDialog" parent="." unique_id=65502689]
+oversampling_override = 1.0
+title = "Return to main menu?"
+size = Vector2i(261, 100)
+ok_button_text = "Main Menu"
+dialog_text = "This will end the current match."
+
+[connection signal="pressed" from="Overlay/CenterContainer/PanelContainer/VBoxContainer/ResumeButton" to="." method="_resume_match"]
+[connection signal="pressed" from="Overlay/CenterContainer/PanelContainer/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="confirmed" from="QuitConfirm" to="." method="_on_quit_confirm_confirmed"]
