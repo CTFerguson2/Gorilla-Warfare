@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dmdvntf742e8n" path="res://scripts/round.gd" id="1_vfk7k"]
 [ext_resource type="Texture2D" uid="uid://b1uwjhy0x47wt" path="res://blend/textures/seamless_grass_01.png" id="2_hawlh"]
 [ext_resource type="Texture2D" uid="uid://cnj70wcvbwo41" path="res://blend/textures/skybox-day.png" id="2_xi36r"]
+[ext_resource type="FontFile" uid="uid://beerro37op0sk" path="res://fonts/Electroharmonix.otf" id="4_3gnes"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_velac"]
 size = Vector3(150, 1, 150)
@@ -25,6 +26,20 @@ sky = SubResource("Sky_rkgwo")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rkgwo"]
 size = Vector3(155.51587, 89.686455, 1.1283569)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3gnes"]
+bg_color = Color(0.16470589, 0.72156864, 0, 0.50980395)
+
+[sub_resource type="LabelSettings" id="LabelSettings_b0w8h"]
+font = ExtResource("4_3gnes")
+font_size = 60
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 40
+shadow_color = Color(0.9286267, 0, 0.17310292, 0.38039216)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b0w8h"]
+bg_color = Color(0.16470589, 0.72156864, 0, 0.50980395)
 
 [node name="Round" type="Node3D" unique_id=1235875764]
 script = ExtResource("1_vfk7k")
@@ -65,3 +80,50 @@ debug_color = Color(0.8039216, 0.003921569, 1, 1)
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -48.751053, 0, 11.584934)
 shape = SubResource("BoxShape3D_rkgwo")
 debug_color = Color(0.8039216, 0.003921569, 1, 1)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=298975460]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD" unique_id=81028515]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="P1Health" type="ProgressBar" parent="HUD" unique_id=1640216589]
+offset_left = 30.0
+offset_top = 40.0
+offset_right = 531.0
+offset_bottom = 119.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_3gnes")
+max_value = 3.0
+step = 1.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="HUD/P1Health" unique_id=946113954]
+layout_mode = 0
+offset_top = 84.0
+offset_right = 269.0
+offset_bottom = 157.0
+theme_override_font_sizes/font_size = 32
+text = "PLAYER 1"
+label_settings = SubResource("LabelSettings_b0w8h")
+horizontal_alignment = 1
+
+[node name="P2Health" type="ProgressBar" parent="HUD" unique_id=958110803]
+offset_left = 600.0
+offset_top = 40.0
+offset_right = 1101.0002
+offset_bottom = 119.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_b0w8h")
+max_value = 3.0
+step = 1.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="HUD/P2Health" unique_id=888032230]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 84.0
+offset_right = 489.0
+offset_bottom = 157.0
+theme_override_font_sizes/font_size = 32
+text = "PLAYER 2"
+label_settings = SubResource("LabelSettings_b0w8h")
+horizontal_alignment = 1

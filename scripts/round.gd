@@ -43,6 +43,8 @@ func reset() -> void:
 	f2.life = 3
 
 func _process(delta: float) -> void:
+	$HUD/P1Health.value = f1.life
+	$HUD/P2Health.value = f2.life
 	update_throw()
 	var center = (f1.position + f2.position) * 0.5
 	center.y = 2
