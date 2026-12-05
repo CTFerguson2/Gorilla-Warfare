@@ -7,6 +7,7 @@ var round: Round
 const round_scene = preload("res://scenes/round.tscn")
 var player_one_device: int = 0
 var player_two_device: int = 1
+var match_over := false
 
 func _init(f1_human: bool = true, f2_human: bool = true) -> void:
 #	round = Round.new(f1_human, f2_human)
@@ -28,15 +29,26 @@ func start_round(number: int) -> void:
 		$Round.reset()
 	print("Round ", round_number, " START!")
 
-func _on_round_end(winner: bool) -> void:
-	score[int(winner)]+=1
-	if score.x >= 3 or score.y >= 3:
-		victory(winner)
-		$Round.queue_free()
+func _on_round_end(defeated_player: int) -> void:
+	if match_over:
+		return
+	
+	if defeated_player == 0:
+		score.y += 1
 	else:
-		round_number+=1
+		score.x += 1
+	
+	if score.x >= 3 or score.y >= 3:
+		match_over = true
+		victory.call_deferred()
+	else:
+		round_number += 1
 		start_round(round_number)
 
-func victory(winner: bool) -> void:
-	print("player " + ("1" if winner else "2") + " wins!")
-	get_tree().change_scene_to_file("res://scenes/title.tscn")
+func victory() -> void:
+	var results = preload("res://scenes/results.tscn").instantiate()
+	results.final_score = score
+	results.player_one_device = player_one_device
+	results.player_two_device = player_two_device
+	BattleMusic.stop()
+	get_tree().change_scene_to_node(results)
