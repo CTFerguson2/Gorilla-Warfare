@@ -23,16 +23,17 @@ func start_round(number: int) -> void:
 	if number == 1:
 		var next_round := round_scene.instantiate() as Round
 		next_round.set_player_devices(player_one_device, player_two_device)
+		next_round.end.connect(_on_round_end)
 		add_child(next_round)
-		$Round.end.connect(_on_round_end)
 	else:
 		$Round.reset()
 	print("Round ", round_number, " START!")
 
 func _on_round_end(defeated_player: int) -> void:
+	print("something")
 	if match_over:
 		return
-	
+	print("something different")
 	if defeated_player == 0:
 		score.y += 1
 	else:

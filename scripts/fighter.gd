@@ -70,7 +70,6 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 		return
 	active_animation = false
 	if anim_name == "HITSTUN":
-		life -= 1
 		for hb: Area3D in get_tree().get_nodes_in_group("hurtboxes"):
 			hb.monitoring = true
 
@@ -81,9 +80,11 @@ func _on_hit(other: Area3D) -> void:
 		#TODO add grab handling
 	else:
 		initiate_action("HITSTUN")
+		life -= 1
 	
 	for hb: Area3D in get_tree().get_nodes_in_group("hurtboxes"):
-		hb.set_deferred("monitoring", false)
+		# hb.set_deferred("monitoring", false)
+		hb.monitoring = false
 	
 const GRAB_RANGE: float = 2.5
 const GRAB_FORWARD_DOT: float = 0.7

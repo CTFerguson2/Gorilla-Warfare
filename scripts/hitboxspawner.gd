@@ -71,10 +71,12 @@ func get_hitboxes(_action_type: String) -> Array[HitboxInfo]:
 	match _action_type:
 		"PUNCH":
 			ret = [
-				HitboxInfo.new("hand.L", 1.0, 0.6, 0.8)
+				HitboxInfo.new("hand.L", 1.0, 0.5, 0.8)
 			]
 		"KICK":
-			pass
+			ret = [
+				HitboxInfo.new("foot.L", 1.0, 0.35, 0.7)
+			]
 		"GRAB":
 			pass
 		"TAUNT":

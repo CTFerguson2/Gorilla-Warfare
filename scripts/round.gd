@@ -49,10 +49,7 @@ func _process(delta: float) -> void:
 	var center = (f1.position + f2.position) * 0.5
 	center.y = 2
 	var f1_to_f2 = f2.position - f1.position
-	var normal = Vector3(-f1_to_f2.z, 3, f1_to_f2.x)  # y coord determines the angle from which the angle looks at the match
-#	var target = center + (normal * f1_to_f2.length() * 0.1)
-#	$Pivot/Camera3D.position += target - $Pivot/Camera3D.position * 0.1
-#	$Pivot/Camera3D.look_at(center, Vector3(0,1,0))
+	var normal = Vector3(-f1_to_f2.z, 3, f1_to_f2.x)  # y coord determines the angle from which the camera looks at the match
 
 	var weight = 1.0 - exp(-6.0 * delta)
 
@@ -78,11 +75,19 @@ func get_opponent_position(player: int) -> Vector3:
 
 func f1_dead() -> void:
 	print("fighter 1 dead")
-	end.emit(0)
+	ko(0)
 
 func f2_dead() -> void:
 	print("fighter 2 dead")
-	end.emit(1)
+	ko(1)
+
+func ko(loser: int) -> void:
+	get_tree().paused = true
+	$HUD/KO.visible = true
+	await get_tree().create_timer(1.0, true).timeout
+	get_tree().paused = false
+	$HUD/KO.visible = false
+	end.emit(loser)
 	
 func start_throw(attacker: Fighter, victim: Fighter):
 	if throw_in_progress:

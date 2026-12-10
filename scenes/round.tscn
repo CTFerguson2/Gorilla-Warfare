@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b1uwjhy0x47wt" path="res://blend/textures/seamless_grass_01.png" id="2_hawlh"]
 [ext_resource type="Texture2D" uid="uid://cnj70wcvbwo41" path="res://blend/textures/skybox-day.png" id="2_xi36r"]
 [ext_resource type="FontFile" uid="uid://beerro37op0sk" path="res://fonts/Electroharmonix.otf" id="4_3gnes"]
+[ext_resource type="Texture2D" uid="uid://bnomtnb5xbik8" path="res://textures/KO.png" id="5_b0w8h"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_velac"]
 size = Vector3(150, 1, 150)
@@ -45,9 +46,11 @@ bg_color = Color(0.16470589, 0.72156864, 0, 0.50980395)
 script = ExtResource("1_vfk7k")
 
 [node name="Pivot" type="Node3D" parent="." unique_id=498153246]
+process_mode = 3
 transform = Transform3D(0.99999964, 3.7252903e-08, 1.7881393e-07, 3.163192e-08, 0.98376095, 0.17948653, -2.9802322e-08, -0.17948651, 0.98376036, 0, 0, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Pivot" unique_id=464709908]
+process_mode = 3
 transform = Transform3D(1.0000002, -6.437913e-08, -1.6688124e-07, 0, 0.9999995, -1.3411045e-07, -3.5527137e-15, 0, 1.0000001, 0, 0, 6.688999)
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=631046661]
@@ -82,6 +85,7 @@ shape = SubResource("BoxShape3D_rkgwo")
 debug_color = Color(0.8039216, 0.003921569, 1, 1)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=298975460]
+process_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HUD" unique_id=81028515]
 offset_right = 40.0
@@ -127,3 +131,12 @@ theme_override_font_sizes/font_size = 32
 text = "PLAYER 2"
 label_settings = SubResource("LabelSettings_b0w8h")
 horizontal_alignment = 1
+
+[node name="KO" type="TextureRect" parent="HUD" unique_id=2085259297]
+visible = false
+offset_left = 349.0
+offset_top = 189.0
+offset_right = 771.6428
+offset_bottom = 480.0
+texture = ExtResource("5_b0w8h")
+expand_mode = 3
