@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cnj70wcvbwo41" path="res://blend/textures/skybox-day.png" id="2_xi36r"]
 [ext_resource type="FontFile" uid="uid://beerro37op0sk" path="res://fonts/Electroharmonix.otf" id="4_3gnes"]
 [ext_resource type="Texture2D" uid="uid://bnomtnb5xbik8" path="res://textures/KO.png" id="5_b0w8h"]
+[ext_resource type="AudioStream" uid="uid://dgeaq5xafq5cv" path="res://music/ko.wav" id="6_b1bvr"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_velac"]
 size = Vector3(150, 1, 150)
@@ -140,3 +141,6 @@ offset_right = 771.6428
 offset_bottom = 480.0
 texture = ExtResource("5_b0w8h")
 expand_mode = 3
+
+[node name="KO_SFX" type="AudioStreamPlayer" parent="." unique_id=1101955350]
+stream = ExtResource("6_b1bvr")

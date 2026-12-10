@@ -84,7 +84,8 @@ func f2_dead() -> void:
 func ko(loser: int) -> void:
 	get_tree().paused = true
 	$HUD/KO.visible = true
-	await get_tree().create_timer(1.0, true).timeout
+	$KO_SFX.play()
+	await $KO_SFX.finished
 	get_tree().paused = false
 	$HUD/KO.visible = false
 	end.emit(loser)
