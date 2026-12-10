@@ -30,10 +30,8 @@ func start_round(number: int) -> void:
 	print("Round ", round_number, " START!")
 
 func _on_round_end(defeated_player: int) -> void:
-	print("something")
 	if match_over:
 		return
-	print("something different")
 	if defeated_player == 0:
 		score.y += 1
 	else:

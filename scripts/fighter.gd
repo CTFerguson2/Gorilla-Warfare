@@ -32,6 +32,14 @@ func _ready() -> void:
 			hb.collision_layer = 0  # hurtboxes are not detected by anything
 			hb.set_collision_mask(2 if fighter_number == 0 else 1)  # player 1's hurtboxes scan layer 2, player 2's scan layer 1
 
+func reset() -> void:
+	life = 3
+	current_action = "IDLE"
+	active_animation = false
+	active_hitboxes = false
+	throw_locked = false
+	$HitboxSpawner.reset()
+
 func _process(delta: float) -> void:
 	if life <= 0:
 		dead.emit()
@@ -65,9 +73,9 @@ func _on_hitbox_spawner_complete() -> void:
 	active_hitboxes = false
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
-	if throw_locked and anim_name == &"THROWN":
-		current_action = "THROWN_RECOVER"
-		return
+#	if throw_locked and anim_name == &"THROWN":
+#		current_action = "THROWN_RECOVER"
+#		return
 	active_animation = false
 	if anim_name == "HITSTUN":
 		for hb: Area3D in get_tree().get_nodes_in_group("hurtboxes"):

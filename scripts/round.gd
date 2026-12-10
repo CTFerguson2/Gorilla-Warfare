@@ -37,10 +37,10 @@ func _ready() -> void:
 func reset() -> void:
 	f1.position = Vector3(-5,0,-10)
 	f1.rotation = Vector3(0,PI/2,0)
-	f1.life = 3
+	f1.reset()
 	f2.position = Vector3(5,0,-10)
 	f2.rotation = Vector3(0,-PI/2,0)
-	f2.life = 3
+	f2.reset()
 
 func _process(delta: float) -> void:
 	$HUD/P1Health.value = f1.life
@@ -125,7 +125,7 @@ func start_throw(attacker: Fighter, victim: Fighter):
 	attacker_animation.play("THROW")
 	victim_animation.clear_queue()
 	victim_animation.play("THROWN")
-	victim_animation.queue("THROWN_RECOVER")
+#	victim_animation.queue("THROWN_RECOVER")
 
 func update_throw() -> void:
 	if not throw_in_progress:
@@ -139,31 +139,32 @@ func update_throw() -> void:
 	finish_throw()
 	
 func finish_throw() -> void:
-	var landing: Marker3D = throw_attacker.get_node("ThrowVictimEnd")
-	throw_victim.global_transform = landing.global_transform
-	for fighter in [throw_attacker, throw_victim]:
-		var animation: AnimationPlayer = fighter.get_node(
-			"gorilla/AnimationPlayer"
-		)
+#	var landing: Marker3D = throw_attacker.get_node("ThrowVictimEnd")
+#	throw_victim.global_transform = landing.global_transform
+#	for fighter in [throw_attacker, throw_victim]:
+#		var animation: AnimationPlayer = fighter.get_node(
+#			"gorilla/AnimationPlayer"
+#		)
 
-		animation.play("IDLE")
-		animation.advance(0.0)
+#		animation.play("IDLE")
+#		animation.advance(0.0)
 
-		fighter.current_action = "IDLE"
-		fighter.active_hitboxes = false
-		fighter.active_animation = false
+#		fighter.current_action = "IDLE"
+#		fighter.active_hitboxes = false
+#		fighter.active_animation = false
 
-		if fighter is HumanFighter:
-			fighter.stick_buffer.fill(Vector2.ZERO)
-			fighter.input_buffer.fill("")
-			fighter.forward_vector_at_action_start = Vector3.ZERO
-			fighter.left_vector_at_action_start = Vector3.ZERO
+#		if fighter is HumanFighter:
+#			fighter.stick_buffer.fill(Vector2.ZERO)
+#			fighter.input_buffer.fill("")
+#			fighter.forward_vector_at_action_start = Vector3.ZERO
+#			fighter.left_vector_at_action_start = Vector3.ZERO
 
-		fighter.throw_locked = false
-		fighter.actionable = true
+#		fighter.throw_locked = false
+#		fighter.actionable = true
 
 	throw_in_progress = false
 	throw_attacker = null
+	throw_victim.life = 0
 	throw_victim = null
 	
 func get_opponent(fighter: Fighter) -> Fighter:
