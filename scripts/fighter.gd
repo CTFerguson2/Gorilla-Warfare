@@ -49,6 +49,8 @@ func reset() -> void:
 	active_hitboxes = false
 	already_hit = false
 	throw_locked = false
+	for hb: Area3D in get_tree().get_nodes_in_group("hurtboxes"):
+		hb.monitoring = true
 	$HitboxSpawner.reset()
 
 func _process(delta: float) -> void:
