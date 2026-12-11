@@ -82,12 +82,16 @@ func _physics_process(delta: float) -> void:
 			initiate_action(i)
 			return
 	var forward: Vector2 = facing_wrt_camera()
+	# global forward
+	var world_forward := -global_basis.z
+	world_forward.y = 0
+	world_forward = world_forward.normalized()
 	if direction.dot(forward) > 0.5:
 		play_cancellable_animation("WALK_FORWARD")
-		position += Vector3(forward.x, 0, forward.y) * WALK_SPEED * delta
+		position += world_forward * WALK_SPEED * delta
 	elif direction.dot(forward) < -0.5:
 		play_cancellable_animation("WALK_BACKWARD")
-		position += Vector3(-forward.x, 0, -forward.y) * WALK_SPEED * delta
+		position -= world_forward * WALK_SPEED * delta
 	else:
 		play_cancellable_animation("IDLE")
 

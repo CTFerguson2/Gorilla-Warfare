@@ -58,6 +58,15 @@ func _process(delta: float) -> void:
 
 	$Pivot.position = $Pivot.position.lerp(center, weight)
 
+	# orbit the camera 
+	var side := Vector3(-f1_to_f2.z, 0, f1_to_f2.x)
+	if side.length_squared() > 4.0:
+		var target_yaw := atan2(side.x, side.z)
+		# if they crossed
+		if absf(angle_difference($Pivot.rotation.y, target_yaw)) > PI / 2:
+			target_yaw += PI
+		$Pivot.rotation.y = lerp_angle($Pivot.rotation.y, target_yaw, weight)
+
 	var target_distance = maxf(f1_to_f2.length(), 8.0)
 	$Pivot/Camera3D.position.z = lerpf(
 		$Pivot/Camera3D.position.z,
