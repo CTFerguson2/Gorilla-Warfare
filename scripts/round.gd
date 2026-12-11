@@ -31,6 +31,7 @@ func _init(f1_human: bool = true, f2_human: bool = true) -> void:
 	self.add_child(f2)
 
 func _ready() -> void:
+	$SlamSFX.process_mode = Node.PROCESS_MODE_ALWAYS
 	if MenuMusic.playing:
 		MenuMusic.stop()
 	if not BattleMusic.playing:
@@ -134,7 +135,12 @@ func start_throw(attacker: Fighter, victim: Fighter):
 #	victim_animation.queue("THROWN_RECOVER")
 	
 	# play sound when player hits ground
-	get_tree().create_timer(THROW_SLAM_DELAY).timeout.connect(func(): $SlamSFX.play(0.2))
+
+	get_tree().create_timer(THROW_SLAM_DELAY).timeout.connect(
+		func():
+			$SlamSFX.play(0.2)
+			throw_victim.life = 0
+	)
 
 func update_throw() -> void:
 	if not throw_in_progress:
@@ -173,7 +179,6 @@ func finish_throw() -> void:
 
 	throw_in_progress = false
 	throw_attacker = null
-	throw_victim.life = 0
 	throw_victim = null
 	
 func get_opponent(fighter: Fighter) -> Fighter:
