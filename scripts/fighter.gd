@@ -2,7 +2,7 @@ class_name Fighter extends Node3D
 signal dead
 
 const WALK_SPEED: int = 8
-const DASH_SPEED: int = 12
+const DASH_SPEED: int = 16
 
 # var action_types = {
 #	"DASH_FORWARD" : 1,
@@ -36,7 +36,7 @@ func _ready() -> void:
 	var tint_mat := ShaderMaterial.new()
 	tint_mat.shader = preload("res://shaders/player_color.gdshader")
 	# player 1 is red, player 2 is blue
-	tint_mat.set_shader_parameter("tint", Color(1, 0.1, 0.1, 0.35) if fighter_number == 0 else Color(0.1, 0.4, 1, 0.35))
+	tint_mat.set_shader_parameter("tint", Color(1, 0.1, 0.1, 0.15) if fighter_number == 0 else Color(0.1, 0.4, 1, 0.15))
 	# material overlay uses shader to tint
 	for mesh: MeshInstance3D in $gorilla.find_children("*", "MeshInstance3D", true, false):
 		mesh.material_overlay = tint_mat
