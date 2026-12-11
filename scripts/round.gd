@@ -7,6 +7,10 @@ const human_scene = preload("res://scenes/human_fighter.tscn")
 # seconds from throw start to the body hitting the ground for sound effect
 const THROW_SLAM_DELAY: float = 0.6
 
+# spawn location and arena size, for limiting
+const ARENA_CENTER := Vector3(0, 0, -10)
+const ARENA_HALF: float = 20.0
+
 var f1: Fighter
 var f2: Fighter
 var number: int
@@ -50,6 +54,10 @@ func _process(delta: float) -> void:
 	$HUD/P1Health.value = f1.life
 	$HUD/P2Health.value = f2.life
 	update_throw()
+	# limit position
+	for f in [f1, f2]:
+		f.position.x = clampf(f.position.x, ARENA_CENTER.x - ARENA_HALF, ARENA_CENTER.x + ARENA_HALF)
+		f.position.z = clampf(f.position.z, ARENA_CENTER.z - ARENA_HALF, ARENA_CENTER.z + ARENA_HALF)
 	var center = (f1.position + f2.position) * 0.5
 	center.y = 2
 	var f1_to_f2 = f2.position - f1.position
