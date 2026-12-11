@@ -23,6 +23,7 @@ var current_action: String = "IDLE"
 
 var active_hitboxes: bool = false
 var active_animation: bool = false
+var already_hit: bool = false
 var throw_locked: bool = false
 
 func _ready() -> void:
@@ -31,12 +32,14 @@ func _ready() -> void:
 			hb.area_entered.connect(_on_hit)
 			hb.collision_layer = 0  # hurtboxes are not detected by anything
 			hb.set_collision_mask(2 if fighter_number == 0 else 1)  # player 1's hurtboxes scan layer 2, player 2's scan layer 1
+	reset()
 
 func reset() -> void:
 	life = 3
 	current_action = "IDLE"
 	active_animation = false
 	active_hitboxes = false
+	already_hit = false
 	throw_locked = false
 	$HitboxSpawner.reset()
 
@@ -78,21 +81,21 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 #		return
 	active_animation = false
 	if anim_name == "HITSTUN":
+		already_hit = false
 		for hb: Area3D in get_tree().get_nodes_in_group("hurtboxes"):
 			hb.monitoring = true
 
 func _on_hit(other: Area3D) -> void:
 	#print(life)
-	if other.get_meta("attack_type") == "grab":
-		life = 0
-		#TODO add grab handling
-	else:
+	if not already_hit:
 		initiate_action("HITSTUN")
 		life -= 1
+		already_hit = true
+	else:
+		return
 	
 	for hb: Area3D in get_tree().get_nodes_in_group("hurtboxes"):
-		# hb.set_deferred("monitoring", false)
-		hb.monitoring = false
+		hb.set_deferred("monitoring", false)
 	
 const GRAB_RANGE: float = 2.5
 const GRAB_FORWARD_DOT: float = 0.7
