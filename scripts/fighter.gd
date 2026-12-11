@@ -31,6 +31,14 @@ func _ready() -> void:
 			hb.area_entered.connect(_on_hit)
 			hb.collision_layer = 0  # hurtboxes are not detected by anything
 			hb.set_collision_mask(2 if fighter_number == 0 else 1)  # player 1's hurtboxes scan layer 2, player 2's scan layer 1
+	# tint per player
+	var tint_mat := ShaderMaterial.new()
+	tint_mat.shader = preload("res://shaders/player_color.gdshader")
+	# player 1 is red, player 2 is blue
+	tint_mat.set_shader_parameter("tint", Color(1, 0.1, 0.1, 0.35) if fighter_number == 0 else Color(0.1, 0.4, 1, 0.35))
+	# material overlay uses shader to tint
+	for mesh: MeshInstance3D in $gorilla.find_children("*", "MeshInstance3D", true, false):
+		mesh.material_overlay = tint_mat
 
 func reset() -> void:
 	life = 3

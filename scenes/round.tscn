@@ -43,6 +43,14 @@ shadow_color = Color(0.9286267, 0, 0.17310292, 0.38039216)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b0w8h"]
 bg_color = Color(0.16470589, 0.72156864, 0, 0.50980395)
 
+[sub_resource type="LabelSettings" id="LabelSettings_b1bvr"]
+font = ExtResource("4_3gnes")
+font_size = 60
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 40
+shadow_color = Color(0.30117312, 0.42876455, 1, 0.38039216)
+
 [node name="Round" type="Node3D" unique_id=1235875764]
 script = ExtResource("1_vfk7k")
 
@@ -130,7 +138,7 @@ offset_right = 489.0
 offset_bottom = 157.0
 theme_override_font_sizes/font_size = 32
 text = "PLAYER 2"
-label_settings = SubResource("LabelSettings_b0w8h")
+label_settings = SubResource("LabelSettings_b1bvr")
 horizontal_alignment = 1
 
 [node name="KO" type="TextureRect" parent="HUD" unique_id=2085259297]
