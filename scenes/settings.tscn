@@ -6,6 +6,7 @@
 [ext_resource type="Theme" uid="uid://c1na73fsngfbd" path="res://themes/button.tres" id="2_r6d6q"]
 [ext_resource type="FontFile" uid="uid://b30v525mpp5uf" path="res://fonts/Column.ttf" id="3_6wm04"]
 [ext_resource type="Theme" uid="uid://g5pqmlat6awl" path="res://themes/slider.tres" id="5_es4n0"]
+[ext_resource type="AudioStream" uid="uid://bf3vhtmn66a1c" path="res://sounds/hover_button.wav" id="7_83j8s"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_i4mcs"]
 font = ExtResource("1_5p8wc")
@@ -405,6 +406,11 @@ theme_override_font_sizes/font_size = 16
 unique_name_in_owner = true
 layout_mode = 2
 horizontal_alignment = 1
+
+[node name="HoverSFX" type="AudioStreamPlayer" parent="." unique_id=1487371023]
+stream = ExtResource("7_83j8s")
+volume_db = 18.0
+bus = &"Effects"
 
 [connection signal="button_down" from="Page/Layout/Header/BackButton" to="." method="_on_back_button_button_down"]
 [connection signal="button_up" from="Page/Layout/Header/BackButton" to="." method="_on_back_button_button_up"]

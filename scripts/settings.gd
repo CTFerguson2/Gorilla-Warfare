@@ -181,6 +181,7 @@ func _reset_player_layout(grid: GridContainer, prefix: String, controller: bool)
 	binding_status.text = "Defaults restored"
 
 func _hover_start(button: Button) -> void:
+	$HoverSFX.play()
 	button.pivot_offset = button.size / 2
 	var tween := get_tree().create_tween()
 	tween.set_trans(Tween.TRANS_BOUNCE)
