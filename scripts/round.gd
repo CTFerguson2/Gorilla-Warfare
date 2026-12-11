@@ -4,6 +4,9 @@ signal end
 const human_scene = preload("res://scenes/human_fighter.tscn")
 # const ai_scene = preload("res://scenes/ai_fighter.tscn")
 
+# seconds from throw start to the body hitting the ground for sound effect
+const THROW_SLAM_DELAY: float = 0.6
+
 var f1: Fighter
 var f2: Fighter
 var number: int
@@ -97,12 +100,14 @@ func start_throw(attacker: Fighter, victim: Fighter):
 		return
 	if attacker.life <= 0 or victim.life <= 0:
 		return
-
+	
 	throw_in_progress = true
 	throw_impact_done = false
 	throw_attacker = attacker
 	throw_victim = victim
-
+	
+	attacker.get_node("GrabSFX").play()
+	
 	for fighter in [attacker, victim]:
 		fighter.throw_locked = true
 		fighter.actionable = false
@@ -127,6 +132,9 @@ func start_throw(attacker: Fighter, victim: Fighter):
 	victim_animation.clear_queue()
 	victim_animation.play("THROWN")
 #	victim_animation.queue("THROWN_RECOVER")
+	
+	# play sound when player hits ground
+	get_tree().create_timer(THROW_SLAM_DELAY).timeout.connect(func(): $SlamSFX.play(0.2))
 
 func update_throw() -> void:
 	if not throw_in_progress:

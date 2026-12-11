@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://dxwvod6c1unua" path="res://scenes/hitboxspawner.tscn" id="2_1q4ya"]
 [ext_resource type="PackedScene" uid="uid://bwnusqr4jwjgk" path="res://blend/gorilla.blend" id="3_38ety"]
 [ext_resource type="Animation" uid="uid://d12ci7vwpghek" path="res://blend/Animations/grab.res" id="4_rsphg"]
+[ext_resource type="AudioStream" uid="uid://5q145p7i83ps" path="res://sounds/punch.wav" id="5_1bj3w"]
+[ext_resource type="AudioStream" uid="uid://b7au70he70rsi" path="res://sounds/hurt.wav" id="6_ql5yn"]
+[ext_resource type="AudioStream" uid="uid://djfif5kea88ps" path="res://sounds/grab.ogg" id="7_3wvek"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_velac"]
 radius = 0.735
@@ -2814,7 +2817,7 @@ script = ExtResource("1_a4q2m")
 [node name="gorilla" parent="." unique_id=642905190 instance=ExtResource("3_38ety")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2, 0)
 
-[node name="Skeleton3D" parent="gorilla/Armature" parent_id_path=PackedInt32Array(642905190, 2115798424) index="0" unique_id=1952128149]
+[node name="Skeleton3D" parent="gorilla/Armature" parent_id_path=PackedInt32Array(642905190, 1751216119) index="0" unique_id=1250359711]
 bones/0/position = Vector3(0.6466142, -1.5631033, -1.0753156)
 bones/0/rotation = Quaternion(-0.011985235, 0.5071517, 0.8614023, 0.025288938)
 bones/0/scale = Vector3(1, 0.9999999, 0.9999998)
@@ -2853,7 +2856,7 @@ bones/26/rotation = Quaternion(-0.1442827, 0.46710598, 0.86969936, -0.06795314)
 bones/27/rotation = Quaternion(0.24175097, -0.33550227, 0.13829586, 0.8999272)
 bones/28/rotation = Quaternion(-0.34364364, -0.057923064, 0.014939661, 0.9371931)
 
-[node name="head" parent="gorilla/Armature/Skeleton3D" index="0" unique_id=1150180659]
+[node name="head" parent="gorilla/Armature/Skeleton3D" index="0" unique_id=1650858365]
 transform = Transform3D(0.9987429, -0.028237682, -0.04141497, 0.011378489, 0.9323741, -0.36131573, 0.048817195, 0.36039022, 0.9315234, 0.06479468, 1.1367732, 0.50423676)
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="gorilla/Armature/Skeleton3D" index="2" unique_id=1417393502]
@@ -2920,9 +2923,24 @@ bone_idx = 4
 transform = Transform3D(0.9997262, 0.01119189, 0.020545378, 0.0060233194, 0.72543496, -0.68826413, -0.022607308, 0.68819946, 0.72516906, -0.014773548, 0.52880037, 0.48057222)
 shape = SubResource("CapsuleShape3D_velac")
 
-[node name="AnimationPlayer" parent="gorilla" index="2" unique_id=1832148918]
+[node name="AnimationPlayer" parent="gorilla" index="2" unique_id=843676497]
 libraries/ = SubResource("AnimationLibrary_yjmyb")
 speed_scale = 1.5
+
+[node name="PunchSFX" type="AudioStreamPlayer" parent="." unique_id=859469557]
+process_mode = 3
+stream = ExtResource("5_1bj3w")
+bus = &"Effects"
+
+[node name="HurtSFX" type="AudioStreamPlayer" parent="." unique_id=388569465]
+process_mode = 3
+stream = ExtResource("6_ql5yn")
+bus = &"Effects"
+
+[node name="GrabSFX" type="AudioStreamPlayer" parent="." unique_id=455677168]
+stream = ExtResource("7_3wvek")
+volume_db = 6.0
+bus = &"Effects"
 
 [connection signal="complete" from="HitboxSpawner" to="." method="_on_hitbox_spawner_complete"]
 [connection signal="animation_finished" from="gorilla/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

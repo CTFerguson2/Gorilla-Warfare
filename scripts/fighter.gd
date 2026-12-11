@@ -78,9 +78,10 @@ func initiate_action(action_type: String):
 	active_animation = true
 
 func face_opponent():
-	var opponent_position = get_parent().get_opponent_position(fighter_number)
-	if opponent_position != global_position:
-		look_at(opponent_position, Vector3.UP)
+	var target = get_parent().get_opponent_position(fighter_number)
+	target.y = global_position.y
+	if global_position.distance_squared_to(target) > 0.01:
+		look_at(target, Vector3.UP)
 
 func _on_hitbox_spawner_complete() -> void:
 	active_hitboxes = false
@@ -101,6 +102,8 @@ func _on_hit(other: Area3D) -> void:
 		initiate_action("HITSTUN")
 		life -= 1
 		already_hit = true
+		$PunchSFX.play()
+		$HurtSFX.play(0.17) # (skip silence in beginning)
 	else:
 		return
 	

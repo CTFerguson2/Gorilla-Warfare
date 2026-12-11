@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cekgrm54jtyj0" path="res://textures/title_art_right.png" id="3_4rr2b"]
 [ext_resource type="Theme" uid="uid://c1na73fsngfbd" path="res://themes/button.tres" id="3_pyl7j"]
 [ext_resource type="FontFile" uid="uid://b30v525mpp5uf" path="res://fonts/Column.ttf" id="6_4rr2b"]
+[ext_resource type="AudioStream" uid="uid://bf3vhtmn66a1c" path="res://sounds/hover_button.wav" id="7_yql1r"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_2v3hc"]
 font = ExtResource("2_p6dhs")
@@ -189,7 +190,9 @@ theme = ExtResource("3_pyl7j")
 text = "CANCEL"
 
 [node name="TutorialPopup" type="AcceptDialog" parent="." unique_id=878434064]
+oversampling_override = 1.0
 title = "How to Play"
+size = Vector2i(608, 314)
 ok_button_text = "Got it"
 dialog_text = "Choose Versus to play against a friend on the same screen.
 Share a keyboard, use a keyboard and controller, or connect two controllers.
@@ -198,9 +201,12 @@ Each fighter starts every round with 3 health.
 Win 3 rounds to win the match.
 
 Open Settings to check or customize either player’s controls.
-Press Esc or controller Start during a match to pause.
+Press Esc or controller Start during a match to pause."
 
-Single Player is planned for a future update!"
+[node name="HoverSFX" type="AudioStreamPlayer" parent="." unique_id=245154142]
+stream = ExtResource("7_yql1r")
+volume_db = 18.0
+bus = &"Effects"
 
 [connection signal="button_down" from="Center/Menu/Buttons/SinglePlayerButton" to="." method="_on_single_player_button_button_down"]
 [connection signal="button_up" from="Center/Menu/Buttons/SinglePlayerButton" to="." method="_on_single_player_button_button_up"]

@@ -25,6 +25,7 @@ func _ready() -> void:
 
 # hover tween controls
 func _hover_start(button: Button):
+	$HoverSFX.play()
 	button.pivot_offset = button.size / 2
 	var tween = get_tree().create_tween()
 	tween.set_trans(Tween.TRANS_BOUNCE)

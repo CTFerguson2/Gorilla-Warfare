@@ -5,7 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://cnj70wcvbwo41" path="res://blend/textures/skybox-day.png" id="2_xi36r"]
 [ext_resource type="FontFile" uid="uid://beerro37op0sk" path="res://fonts/Electroharmonix.otf" id="4_3gnes"]
 [ext_resource type="Texture2D" uid="uid://bnomtnb5xbik8" path="res://textures/KO.png" id="5_b0w8h"]
-[ext_resource type="AudioStream" uid="uid://ggwqi0svpu0b" path="res://music/ko.wav" id="6_b1bvr"]
+[ext_resource type="AudioStream" uid="uid://ggwqi0svpu0b" path="res://sounds/ko.wav" id="6_b1bvr"]
+[ext_resource type="AudioStream" uid="uid://b6ildo30e1mj0" path="res://sounds/slam.wav" id="7_unjed"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_velac"]
 size = Vector3(150, 1, 150)
@@ -153,3 +154,8 @@ expand_mode = 3
 [node name="KO_SFX" type="AudioStreamPlayer" parent="." unique_id=1101955350]
 process_mode = 3
 stream = ExtResource("6_b1bvr")
+bus = &"Effects"
+
+[node name="SlamSFX" type="AudioStreamPlayer" parent="." unique_id=1764117471]
+stream = ExtResource("7_unjed")
+bus = &"Effects"
