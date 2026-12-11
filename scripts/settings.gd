@@ -7,8 +7,7 @@ const BINDING_ROWS := {
 	"right": "RightButton",
 	"up": "UpButton",
 	"down": "DownButton",
-	"grab": "GrabButton",
-	"taunt": "TauntButton",
+	"grab": "GrabButton"
 }
 
 @onready var back_button: Button = $Page/Layout/Header/BackButton

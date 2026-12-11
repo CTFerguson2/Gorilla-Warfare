@@ -271,17 +271,6 @@ custom_minimum_size = Vector2(144, 30)
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 
-[node name="TauntLabel" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid" unique_id=1908363517]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "TAUNT"
-label_settings = SubResource("LabelSettings_83j8s")
-
-[node name="TauntButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player1Panel/BindingsGrid" unique_id=1285056119]
-custom_minimum_size = Vector2(144, 30)
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-
 [node name="Player2Panel" type="VBoxContainer" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels" unique_id=1701343479]
 unique_name_in_owner = true
 layout_mode = 2
@@ -387,17 +376,6 @@ text = "GRAB"
 label_settings = SubResource("LabelSettings_83j8s")
 
 [node name="GrabButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=700518672]
-custom_minimum_size = Vector2(144, 30)
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-
-[node name="TauntLabel" type="Label" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=2103500167]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "TAUNT"
-label_settings = SubResource("LabelSettings_83j8s")
-
-[node name="TauntButton" type="Button" parent="Page/Layout/ContentMargin/Content/ControlsSection/PlayerPanels/Player2Panel/BindingsGrid" unique_id=2107840606]
 custom_minimum_size = Vector2(144, 30)
 layout_mode = 2
 theme_override_font_sizes/font_size = 16

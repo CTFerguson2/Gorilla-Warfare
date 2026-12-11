@@ -190,7 +190,9 @@ theme = ExtResource("3_pyl7j")
 text = "CANCEL"
 
 [node name="TutorialPopup" type="AcceptDialog" parent="." unique_id=878434064]
+oversampling_override = 1.0
 title = "How to Play"
+size = Vector2i(608, 314)
 ok_button_text = "Got it"
 dialog_text = "Choose Versus to play against a friend on the same screen.
 Share a keyboard, use a keyboard and controller, or connect two controllers.
@@ -199,9 +201,7 @@ Each fighter starts every round with 3 health.
 Win 3 rounds to win the match.
 
 Open Settings to check or customize either player’s controls.
-Press Esc or controller Start during a match to pause.
-
-Single Player is planned for a future update!"
+Press Esc or controller Start during a match to pause."
 
 [node name="HoverSFX" type="AudioStreamPlayer" parent="." unique_id=245154142]
 stream = ExtResource("7_yql1r")
